@@ -1,0 +1,73 @@
+# 설정 가이드
+
+현재 상태와 남은 일을 정리한 문서예요. Meta 화면 문구는 자주 바뀌어서 메뉴 이름이 조금 다를 수 있어요.
+
+## 이미 끝난 것 (Meta 쪽)
+
+- Meta 개발자 계정 등록 (전화번호는 "제한된 사용"이 아닌 **일반 번호**로 등록해야 인증이 통과돼요)
+- 앱 **Tennis Daily Poster** 생성 (이용 사례: Instagram에서 메시지 및 콘텐츠 관리)
+- 비즈니스 포트폴리오 **보통사람을 위한 테니스채널** 생성, 앱 연결
+- Instagram API 구성(통합 로그인) 생성
+- `ordinary_tennis` 를 Instagram 테스터로 초대·수락
+- 액세스 토큰 발급 (**시스템 사용자 토큰: 만료되지 않아요**)
+- 인스타 계정 ID `17841459594501205` → `config.json` 의 `ig_user_id` (비밀 값이 아니에요)
+
+> 새 Meta 앱은 예전 "Instagram 로그인" 방식이 아니라 통합 로그인 + `graph.facebook.com` 을 써요. 코드도 그렇게 맞춰져 있어요.
+
+## 남은 일
+
+### 1. Gemini API 키
+
+<https://aistudio.google.com/apikey> → **Create API key**.
+이미지 생성 모델은 결제(Billing) 등록이 필요할 수 있어요. 하루 1~6장이라 비용은 작아요.
+모델 이름은 `config.json` 의 `models` 에서 바꿀 수 있어요.
+
+### 2. GitHub 저장소 + Secrets
+
+PC가 꺼져 있어도 돌아가도록 **GitHub Actions** 가 매일 실행해요 (무료).
+
+1. GitHub 에서 새 저장소 생성 — **Public**. (인스타가 이미지를 가져가려면 공개 URL 이 필요해서, 생성한 이미지를 저장소의 `raw.githubusercontent.com` 주소로 써요.)
+2. 이 폴더 올리기:
+
+```powershell
+cd "E:\클로드코드\인스타그램"
+git add .
+git commit -m "인스타그램 자동 게시 파이프라인"
+git remote add origin https://github.com/<내계정>/<저장소이름>.git
+git push -u origin main
+```
+
+3. 저장소 → **Settings → Secrets and variables → Actions → New repository secret**:
+
+| 이름 | 값 |
+|---|---|
+| `GEMINI_API_KEY` | Gemini 키 |
+| `IG_ACCESS_TOKEN` | 인스타 액세스 토큰 |
+
+4. **Actions 탭 → daily-instagram-post → Run workflow** 에서 먼저 `dry_run` 을 켜고 실행해 보세요. 이미지는 저장소 `posts/날짜/` 에 올라와요. 괜찮으면 `dry_run` 을 끄고 한 번 더 실행해 실제로 올려 보세요.
+5. 이후엔 **매일 한국시간 20:00 경** 자동 실행돼요. 시간은 `.github/workflows/daily.yml` 의 `cron`(UTC 기준)에서 바꿔요.
+
+### 3. 로컬 테스트 (선택)
+
+```powershell
+cd "E:\클로드코드\인스타그램"
+pip install -r requirements.txt
+copy .env.example .env      # .env 를 열어 GEMINI_API_KEY, IG_ACCESS_TOKEN 입력
+python -m src.main check    # 인스타 토큰·계정 연결 확인 (게시 안 함)
+python -m src.main generate # 기사 수집 → 요약 → 이미지 생성 (업로드 안 함)
+```
+
+API 키 없이 레이아웃만 보려면 `MOCK=1` 로 실행하세요.
+
+### 4. 계정 보안 복구
+
+전화번호를 다시 등록하는 과정에서 Facebook **2단계 인증이 꺼졌어요.** Facebook → 설정 → 계정 센터 → 비밀번호 및 보안 → 2단계 인증 에서 다시 켜세요.
+
+## 운영 메모
+
+- **실험 로직**: 처음 14개 게시물은 단일/카로셀을 번갈아 올리며 데이터를 모으고, 이후엔 반응이 좋은 형식을 75% 확률로 쓰되 25% 는 계속 탐색해요. 헤드라인 스타일도 같이 돌려가며 기록해요. `python -m src.main insights` 로 형식·스타일별 평균 반응 점수를 볼 수 있어요.
+- **기사 출처**: `atptour.com` 은 봇 차단(Cloudflare)이라 쓸 수 없어서 ESPN·BBC Sport 공개 RSS 를 써요. 피드는 `config.json` 의 `feeds` 에서 바꿀 수 있어요.
+- **저작권/안전**: 기사 문장을 그대로 옮기지 않고 새로 요약하며, 캡션에 출처와 'AI 생성 이미지'를 밝혀요. AI 이미지는 실존 인물 얼굴을 그리지 않게 지시해요. 기사 사진은 쓰지 않아요.
+- **한도**: 인스타 API 는 24시간에 50개까지 게시 가능해요.
+- **실패 알림**: Actions 가 실패하면 GitHub 가 이메일로 알려줘요.
+- **앱 모드**: 이 앱은 개발 모드라 본인(역할이 있는 계정)에게만 동작해요. 본인 계정에 올리는 용도로는 앱 검수가 필요 없어요.

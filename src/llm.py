@@ -1,0 +1,164 @@
+"""Gemini REST 호출: 기사 선택, 게시물 문구 작성, 배경 이미지 생성.
+MOCK=1 이면 API 를 호출하지 않고 샘플 내용을 돌려준다(오프라인 테스트용).
+"""
+import base64
+import io
+import json
+import os
+import re
+import time
+
+import requests
+from PIL import Image
+
+API = "https://generativelanguage.googleapis.com/v1beta/models"
+MOCK = os.environ.get("MOCK") == "1"
+
+IMAGE_GUARD = (
+    " Stylized editorial illustration or cinematic photo-style scene of tennis. "
+    "Do NOT depict any real, identifiable person or likeness; show anonymous silhouettes or "
+    "players from behind/far away only. No text, letters, numbers, logos, watermarks or brand marks. "
+    "Vertical 4:5 composition, dramatic lighting, empty space in the lower half for text overlay."
+)
+
+
+def _key() -> str:
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY 가 설정되지 않았어요.")
+    return key
+
+
+def _generate(model: str, body: dict, retries: int = 4) -> dict:
+    url = f"{API}/{model}:generateContent"
+    last = None
+    for attempt in range(retries):
+        try:
+            r = requests.post(url, headers={"x-goog-api-key": _key()}, json=body, timeout=180)
+        except requests.RequestException as e:
+            last = type(e).__name__
+        else:
+            if r.status_code == 200:
+                return r.json()
+            last = f"HTTP {r.status_code}: {r.text[:300]}"
+            if r.status_code not in (429, 500, 502, 503, 504):
+                break
+        time.sleep(5 * (attempt + 1))
+    raise RuntimeError(f"Gemini 호출 실패 ({model}): {last}")
+
+
+def _text_of(resp: dict) -> str:
+    parts = resp["candidates"][0]["content"]["parts"]
+    return "".join(p.get("text", "") for p in parts)
+
+
+def _json_call(model: str, prompt: str) -> dict:
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.8},
+    }
+    text = _text_of(_generate(model, body)).strip()
+    text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
+    return json.loads(text)
+
+
+def pick_article(cfg: dict, candidates: list[dict]) -> int:
+    if MOCK or len(candidates) == 1:
+        return 0
+    listing = "\n".join(
+        f"{i}. [{c['source']}] {c['title']} — {c['summary'][:160]}" for i, c in enumerate(candidates)
+    )
+    prompt = (
+        "다음은 최신 테니스 기사 후보입니다. ATP 남자 투어(그랜드슬램·마스터스·ATP 투어·ATP 파이널스 등)와 "
+        "관련 있고, 인스타그램 팔로워가 흥미로워할 만한 기사 1개를 고르세요. "
+        "WTA 전용, 도박/배당, 단순 라이브블로그, 광고성 글은 피하세요. 남자 테니스 기사가 없으면 가장 흥미로운 테니스 기사를 고르세요.\n\n"
+        f"{listing}\n\n"
+        'JSON 으로만 답하세요: {"index": 번호, "reason": "한 줄 이유"}'
+    )
+    res = _json_call(cfg["models"]["text"], prompt)
+    idx = int(res.get("index", 0))
+    return idx if 0 <= idx < len(candidates) else 0
+
+
+def compose(cfg: dict, article: dict, text: str, fmt: str, hook: str) -> dict:
+    if MOCK:
+        return _mock_content(fmt)
+    c = cfg["carousel"]
+    if fmt == "carousel":
+        shape = (
+            f'"slides": [ {{"title": "소제목(14자 이내)", "body": "핵심 내용 1~2문장(70자 이내)"}} ] '
+            f"(표지 다음 슬라이드 {c['min_slides']-1}~{c['max_slides']-1}개, 순서대로 이야기가 이어지게)"
+        )
+    else:
+        shape = '"summary_lines": ["핵심 한 줄(30자 이내)", ...] (2~3줄)'
+    prompt = f"""당신은 한국어 테니스 뉴스 인스타그램 에디터입니다. 아래 영어 기사를 바탕으로 게시물을 만드세요.
+
+[규칙]
+- 반드시 한국어. 선수 이름은 한국에서 통용되는 표기(예: 얀니크 신네르, 카를로스 알카라스)를 쓰고 모르면 영문 그대로.
+- 기사에 없는 사실·숫자·인용을 절대 지어내지 마세요. 불확실하면 빼세요.
+- 기사 문장을 그대로 옮기지 말고 완전히 새 문장으로 요약하세요. 직접 인용은 쓰지 마세요.
+- 말투: 친근하지만 정확한 '~했어요/~입니다' 체. 과장·낚시 금지.
+- 헤드라인 스타일: {hook}
+
+[기사]
+출처: {article['source']}
+제목: {article['title']}
+본문:
+{text}
+
+[출력 JSON]
+{{
+  "headline": "표지용 짧고 강한 제목 (22자 이내, 줄바꿈 없이)",
+  {shape},
+  "caption": "게시물 본문. 첫 줄은 시선을 끄는 한 줄, 이어서 핵심 3~4줄 요약, 마지막에 댓글을 유도하는 질문 1개. (해시태그·출처는 쓰지 마세요)",
+  "hashtags": ["#태그", ...] (10개 이내, 한국어/영어 혼합, 테니스 관련),
+  "image_prompt": "영어로 쓴 배경 이미지 묘사 (기사 분위기에 맞는 장면, 실존 인물 얼굴 금지, 1~2문장)"
+}}"""
+    return _json_call(cfg["models"]["text"], prompt)
+
+
+def generate_image(cfg: dict, prompt: str) -> Image.Image | None:
+    """AI 배경 이미지. 실패하면 None (렌더러가 대체 배경을 만든다)."""
+    if MOCK:
+        return None
+    body = {
+        "contents": [{"parts": [{"text": prompt + IMAGE_GUARD}]}],
+        "generationConfig": {
+            "responseModalities": ["TEXT", "IMAGE"],
+            "imageConfig": {"aspectRatio": "4:5"},
+        },
+    }
+    try:
+        try:
+            resp = _generate(cfg["models"]["image"], body, retries=2)
+        except RuntimeError as e:
+            if "HTTP 400" not in str(e):
+                raise
+            body["generationConfig"].pop("imageConfig", None)  # 비율 옵션 미지원 시 재시도
+            resp = _generate(cfg["models"]["image"], body, retries=2)
+        for p in resp["candidates"][0]["content"]["parts"]:
+            data = (p.get("inlineData") or p.get("inline_data") or {}).get("data")
+            if data:
+                return Image.open(io.BytesIO(base64.b64decode(data))).convert("RGB")
+    except Exception as e:
+        print(f"[경고] 이미지 생성 실패, 대체 배경 사용: {e}")
+    return None
+
+
+def _mock_content(fmt: str) -> dict:
+    base = {
+        "headline": "신네르, 결승 진출 확정",
+        "caption": "이번 주 가장 뜨거운 소식이에요.\n준결승에서 안정적인 경기를 펼쳤고 결승 무대에 올랐어요.\n\n여러분은 누가 우승할 것 같나요?",
+        "hashtags": ["#테니스", "#ATP", "#tennis", "#테니스뉴스"],
+        "image_prompt": "A silhouette of a tennis player serving under stadium lights at dusk",
+    }
+    if fmt == "carousel":
+        base["slides"] = [
+            {"title": "경기 결과", "body": "준결승에서 두 세트 연속으로 승리하며 결승에 올랐어요."},
+            {"title": "승부처", "body": "2세트 중반 연속 브레이크로 흐름을 완전히 가져왔어요."},
+            {"title": "결승 상대", "body": "반대편 준결승 승자와 우승을 다툽니다."},
+            {"title": "관전 포인트", "body": "서브 안정감과 랠리 싸움이 결승의 열쇠가 될 거예요."},
+        ]
+    else:
+        base["summary_lines"] = ["준결승을 두 세트로 마무리", "연속 브레이크로 흐름 장악", "결승 상대는 곧 결정"]
+    return base

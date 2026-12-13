@@ -1,0 +1,84 @@
+name: daily-instagram-post
+
+on:
+  schedule:
+    - cron: "0 11 * * *" # 매일 11:00 UTC = 한국시간 20:00 (GitHub 사정으로 수~수십 분 늦을 수 있어요)
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "게시물 형식 (auto = 실험 로직이 선택)"
+        type: choice
+        options: [auto, single, carousel]
+        default: auto
+      dry_run:
+        description: "만들기만 하고 인스타에는 올리지 않기"
+        type: boolean
+        default: false
+      force:
+        description: "오늘 이미 올렸어도 다시 만들기"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONIOENCODING: utf-8
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: 한글 폰트 + 의존성 설치
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install -r requirements.txt
+
+      - name: 기사 수집 → 요약 → 이미지 생성
+        env:
+          FORMAT: ${{ inputs.format }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          ARGS=""
+          if [ -n "$FORMAT" ] && [ "$FORMAT" != "auto" ]; then ARGS="--format $FORMAT"; fi
+          if [ "$FORCE" = "true" ]; then ARGS="$ARGS --force"; fi
+          python -m src.main generate $ARGS
+
+      # 인스타그램은 '공개 URL'의 이미지만 가져갈 수 있어서, 먼저 저장소에 올려 URL 을 만든다
+      - name: 이미지·상태 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts data
+          git diff --cached --quiet || git commit -m "post: $(date -u +%F) 생성"
+          git pull --rebase -q
+          git push
+
+      - name: 인스타그램 업로드
+        if: ${{ inputs.dry_run != true }}
+        run: python -m src.main publish
+
+      - name: 성과 수집 (실패해도 계속)
+        continue-on-error: true
+        run: python -m src.main insights
+
+      - name: 게시 기록 커밋
+        run: |
+          git add data
+          git diff --cached --quiet || git commit -m "data: 게시 기록·성과 갱신"
+          git pull --rebase -q
+          git push
