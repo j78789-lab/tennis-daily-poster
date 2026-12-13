@@ -25,6 +25,10 @@ _FONT_CANDIDATES = {
 }
 
 
+# 배경이 AI 로 만들어졌을 때만 표기 (main.py 가 설정)
+AI_NOTE = " · 이미지는 AI 생성"
+AI_NOTE_LONG = "이미지는 AI로 생성되었습니다"
+
 def _font(kind: str, size: int) -> ImageFont.FreeTypeFont:
     for path in _FONT_CANDIDATES[kind]:
         if path and Path(path).exists():
@@ -137,7 +141,7 @@ def render_single(cfg, bg, headline: str, lines: list[str], source: str) -> Imag
     max_w = W - 2 * MARGIN
     # 아래에서부터 쌓는다: 출처 → 요약 → 제목
     foot = _font("regular", 30)
-    d.text((MARGIN, H - 80), f"출처 {source} · 이미지는 AI 생성", font=foot, fill=(200, 205, 210))
+    d.text((MARGIN, H - 80), f"출처 {source}{AI_NOTE}", font=foot, fill=(200, 205, 210))
     body_font, body_lines, bs = _fit(d, "\n".join(f"• {l}" for l in lines), "regular", max_w, 230, 44, 32)
     body_h = len(body_lines) * int(bs * 1.3)
     head_font, head_lines, hs = _fit(d, headline, "bold", max_w, 330, 92, 56, 1.22)
@@ -162,7 +166,7 @@ def render_cover(cfg, bg, headline: str, source: str, total: int) -> Image.Image
     _draw_lines(d, head_lines, head_font, MARGIN, y, (255, 255, 255), hs, 1.2)
     sub = _font("bold", 36)
     d.text((MARGIN, H - 130), "옆으로 넘겨서 확인  →", font=sub, fill=_hex(accent))
-    d.text((MARGIN, H - 80), f"출처 {source} · 이미지는 AI 생성", font=_font("regular", 28), fill=(200, 205, 210))
+    d.text((MARGIN, H - 80), f"출처 {source}{AI_NOTE}", font=_font("regular", 28), fill=(200, 205, 210))
     return img
 
 
@@ -198,7 +202,7 @@ def render_outro(cfg, bg, source: str, total: int) -> Image.Image:
     d.text((MARGIN, 570), "저장 & 팔로우", font=big, fill=_hex(accent))
     d.text((MARGIN, 700), f"{cfg['brand_name']}이 매일 ATP 소식을 요약해요", font=_font("regular", 38), fill=(220, 225, 230))
     d.text((MARGIN, H - 120), f"출처 {source} 기사를 요약·재구성했어요", font=_font("regular", 30), fill=(190, 196, 202))
-    d.text((MARGIN, H - 76), "이미지는 AI로 생성되었습니다", font=_font("regular", 30), fill=(190, 196, 202))
+    d.text((MARGIN, H - 76), AI_NOTE_LONG, font=_font("regular", 30), fill=(190, 196, 202))
     return img
 
 

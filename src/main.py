@@ -24,9 +24,9 @@ def load_dotenv() -> None:
             os.environ.setdefault(k.strip(), v.strip())
 
 
-def build_caption(cfg: dict, content: dict, source: str) -> str:
+def build_caption(cfg: dict, content: dict, source: str, ai_used: bool = True) -> str:
     tags = " ".join(content.get("hashtags", [])[: cfg["hashtags_max"]])
-    footer = f"출처: {source} 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다."
+    footer = f"출처: {source} 기사를 요약·재구성했어요" + (" · 이미지는 AI로 생성되었습니다." if ai_used else ".")
     return f"{content['caption'].strip()}\n\n{footer}\n\n{tags}".strip()[:2200]
 
 
@@ -50,7 +50,11 @@ def cmd_generate(cfg: dict, args) -> None:
     text = sources.fetch_article_text(article["link"], article["summary"]) or article["summary"]
     content = llm.compose(cfg, article, text, fmt, hook)
 
-    bg = llm.generate_image(cfg, content["image_prompt"]) or render.fallback_background(cfg["accent_color"])
+    bg = llm.generate_image(cfg, content["image_prompt"])
+    ai_used = bg is not None
+    if not ai_used:
+        bg = render.fallback_background(cfg["accent_color"])
+        render.AI_NOTE = render.AI_NOTE_LONG = ""
 
     src = article["source"]
     if fmt == "carousel":
@@ -78,7 +82,7 @@ def cmd_generate(cfg: dict, args) -> None:
         "source": src,
         "source_url": article["link"],
         "headline": content["headline"],
-        "caption": build_caption(cfg, content, src),
+        "caption": build_caption(cfg, content, src, ai_used),
         "files": rels,
     }
     st.save(state)
