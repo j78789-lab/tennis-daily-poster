@@ -47,17 +47,69 @@ def _generate(model: str, body: dict, retries: int = 4) -> dict:
     raise RuntimeError(f"Gemini 호출 실패 ({model}): {last}")
 
 
+_DISCOVERED: dict[str, list[str]] = {}
+
+
+def _discover(kind: str) -> list[str]:
+    """모델 목록 API 에서 generateContent 를 지원하는 모델을 찾는다 (kind: text | image)."""
+    if kind in _DISCOVERED:
+        return _DISCOVERED[kind]
+    names: list[str] = []
+    try:
+        r = requests.get(f"{API}?pageSize=200", headers={"x-goog-api-key": _key()}, timeout=30)
+        r.raise_for_status()
+        for m in r.json().get("models", []):
+            name = m["name"].split("/", 1)[-1]
+            if "generateContent" not in m.get("supportedGenerationMethods", []):
+                continue
+            is_image = "image" in name
+            if kind == "image" and is_image and "preview" not in name:
+                names.append(name)
+            elif kind == "text" and "flash" in name and not any(
+                x in name for x in ("image", "tts", "live", "audio", "embedding", "robotics", "preview")
+            ):
+                names.append(name)
+    except Exception as e:
+        print(f"[경고] 모델 목록 조회 실패: {e}")
+    names.sort(reverse=True)  # 버전 숫자가 큰 최신 모델 먼저
+    _DISCOVERED[kind] = names
+    return names
+
+
+def _generate_any(kind: str, cfg: dict, body: dict, retries: int = 4) -> dict:
+    """config 의 후보 모델을 차례로 시도하고, 전부 안 되면 모델 목록에서 자동 탐색."""
+    configured = cfg["models"][kind]
+    tried = [configured] if isinstance(configured, str) else list(configured)
+    last = None
+    for phase in (0, 1):
+        for model in list(tried) if phase == 0 else [m for m in _discover(kind) if m not in tried]:
+            try:
+                resp = _generate(model, body, retries=retries)
+                if phase == 1 or model != tried[0]:
+                    print(f"[정보] {kind} 모델 사용: {model}")
+                return resp
+            except RuntimeError as e:
+                last = e
+                msg = str(e)
+                # 모델이 없거나 접근 불가(404/403)면 다음 후보로, 그 외 오류(400 등)는 그대로 올린다
+                if "HTTP 404" not in msg and "HTTP 403" not in msg:
+                    raise
+                if phase == 1:
+                    tried.append(model)
+    raise last or RuntimeError(f"사용할 수 있는 Gemini {kind} 모델이 없어요.")
+
+
 def _text_of(resp: dict) -> str:
     parts = resp["candidates"][0]["content"]["parts"]
     return "".join(p.get("text", "") for p in parts)
 
 
-def _json_call(model: str, prompt: str) -> dict:
+def _json_call(cfg: dict, prompt: str) -> dict:
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.8},
     }
-    text = _text_of(_generate(model, body)).strip()
+    text = _text_of(_generate_any("text", cfg, body)).strip()
     text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
     return json.loads(text)
 
@@ -75,7 +127,7 @@ def pick_article(cfg: dict, candidates: list[dict]) -> int:
         f"{listing}\n\n"
         'JSON 으로만 답하세요: {"index": 번호, "reason": "한 줄 이유"}'
     )
-    res = _json_call(cfg["models"]["text"], prompt)
+    res = _json_call(cfg, prompt)
     idx = int(res.get("index", 0))
     return idx if 0 <= idx < len(candidates) else 0
 
@@ -114,7 +166,7 @@ def compose(cfg: dict, article: dict, text: str, fmt: str, hook: str) -> dict:
   "hashtags": ["#태그", ...] (10개 이내, 한국어/영어 혼합, 테니스 관련),
   "image_prompt": "영어로 쓴 배경 이미지 묘사 (기사 분위기에 맞는 장면, 실존 인물 얼굴 금지, 1~2문장)"
 }}"""
-    return _json_call(cfg["models"]["text"], prompt)
+    return _json_call(cfg, prompt)
 
 
 def generate_image(cfg: dict, prompt: str) -> Image.Image | None:
@@ -130,12 +182,12 @@ def generate_image(cfg: dict, prompt: str) -> Image.Image | None:
     }
     try:
         try:
-            resp = _generate(cfg["models"]["image"], body, retries=2)
+            resp = _generate_any("image", cfg, body, retries=2)
         except RuntimeError as e:
             if "HTTP 400" not in str(e):
                 raise
             body["generationConfig"].pop("imageConfig", None)  # 비율 옵션 미지원 시 재시도
-            resp = _generate(cfg["models"]["image"], body, retries=2)
+            resp = _generate_any("image", cfg, body, retries=2)
         for p in resp["candidates"][0]["content"]["parts"]:
             data = (p.get("inlineData") or p.get("inline_data") or {}).get("data")
             if data:

@@ -4,13 +4,14 @@
   "ig_user_id": "17841459594501205",
   "feeds": [
     {"name": "ESPN", "url": "https://www.espn.com/espn/rss/tennis/news"},
-    {"name": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/tennis/rss.xml"}
+    {"name": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/tennis/rss.xml"},
+    {"name": "Guardian", "url": "https://www.theguardian.com/sport/tennis/rss"}
   ],
   "lookback_hours": 72,
   "max_candidates": 15,
   "models": {
-    "text": "gemini-2.5-flash",
-    "image": "gemini-2.5-flash-image"
+    "text": ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"],
+    "image": ["gemini-3.1-flash-image", "gemini-3.1-flash-lite-image", "gemini-2.5-flash-image"]
   },
   "experiment": {
     "warmup_posts": 14,

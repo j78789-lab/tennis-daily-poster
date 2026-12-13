@@ -25,7 +25,11 @@ def _norm_link(link: str) -> str:
 def fetch_feed(name: str, url: str) -> list[dict]:
     r = requests.get(url, headers={"User-Agent": UA}, timeout=20)
     r.raise_for_status()
-    root = ET.fromstring(r.content)
+    try:
+        root = ET.fromstring(r.content)
+    except ET.ParseError:
+        head = r.content[:80].decode("utf-8", "replace").replace(chr(10), " ")
+        raise ValueError(f"XML 아님 (HTTP {r.status_code}, {r.headers.get('content-type')}): {head}")
     items = []
     for it in root.iter("item"):
         title = _clean(it.findtext("title"))
@@ -60,7 +64,7 @@ def collect(cfg: dict, seen: list[str]) -> list[dict]:
         try:
             items = fetch_feed(feed["name"], feed["url"])
         except Exception as e:  # 한 피드가 실패해도 계속
-            print(f"[경고] 피드 실패 {feed['name']}: {type(e).__name__}")
+            print(f"[경고] 피드 실패 {feed['name']}: {type(e).__name__}: {e}")
             continue
         for it in items:
             if it["link"] in seen_set:
