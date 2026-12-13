@@ -53,7 +53,7 @@ def cmd_generate(cfg: dict, args) -> None:
     bg = llm.generate_image(cfg, content["image_prompt"])
     ai_used = bg is not None
     if not ai_used:
-        bg = render.fallback_background(cfg["accent_color"])
+        bg = render.fallback_background(cfg["accent_color"], today)
         render.AI_NOTE = render.AI_NOTE_LONG = ""
 
     src = article["source"]

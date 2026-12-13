@@ -94,20 +94,138 @@ def cover_crop(img: Image.Image) -> Image.Image:
     return img.crop((x, y, x + W, y + H))
 
 
-def fallback_background(accent: str) -> Image.Image:
-    """AI 이미지가 없을 때 쓰는 테니스 코트 라인 일러스트."""
-    img = Image.new("RGB", (W, H), (14, 54, 48))
-    px = ImageDraw.Draw(img)
+def _vgrad(top: tuple, bottom: tuple) -> Image.Image:
+    img = Image.new("RGB", (W, H))
+    d = ImageDraw.Draw(img)
     for y in range(H):
-        t = y / H
-        px.line([(0, y), (W, y)], fill=(int(10 + 20 * t), int(60 - 20 * t), int(60 - 25 * t)))
-    line = (240, 244, 235)
-    px.rectangle((140, 260, W - 140, H - 160), outline=line, width=6)
-    px.line((140, 760, W - 140, 760), fill=line, width=6)
-    px.line((W // 2, 460, W // 2, 1060), fill=line, width=6)
-    px.rectangle((140, 460, W - 140, 1060), outline=line, width=6)
-    px.ellipse((W // 2 - 70, 180, W // 2 + 70, 320), fill=_hex(accent))
-    return img.filter(ImageFilter.GaussianBlur(2))
+        t = y / (H - 1)
+        d.line([(0, y), (W, y)], fill=tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3)))
+    return img
+
+
+def _court(d: ImageDraw.ImageDraw, fill, line=(240, 244, 235), lw: int = 6) -> None:
+    """위에서 내려다본 테니스 코트 (필드 채움 + 라인)."""
+    if fill:
+        d.rectangle((140, 260, W - 140, H - 160), fill=fill)
+    d.rectangle((140, 260, W - 140, H - 160), outline=line, width=lw)
+    d.line((140, 760, W - 140, 760), fill=line, width=lw)
+    d.line((W // 2, 460, W // 2, 1060), fill=line, width=lw)
+    d.rectangle((140, 460, W - 140, 1060), outline=line, width=lw)
+
+
+def _ball(layer: Image.Image, cx: int, cy: int, r: int, accent: str) -> None:
+    """실감 나는 테니스공 (음영 + 솔기)."""
+    base = _hex(accent)
+    ball = Image.new("RGBA", (2 * r, 2 * r), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(ball)
+    for i in range(r, 0, -2):  # 중심이 밝은 구면 음영
+        k = i / r
+        shade = tuple(int(c * (0.55 + 0.45 * (1 - k)) + 255 * 0.18 * (1 - k) ** 2) for c in base)
+        bd.ellipse((r - i, r - i, r + i, r + i), fill=shade + (255,))
+    seam = Image.new("RGBA", (2 * r, 2 * r), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(seam)
+    lw = max(4, r // 14)
+    sd.ellipse((-int(r * 1.15), r // 2 - r, int(r * 0.45), r // 2 + r), outline=(246, 248, 240, 235), width=lw)
+    sd.ellipse((int(r * 1.55), r // 2 - r, int(r * 3.15), r // 2 + r), outline=(246, 248, 240, 235), width=lw)
+    ball = Image.alpha_composite(ball, seam)
+    mask = Image.new("L", (2 * r, 2 * r), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, 2 * r - 1, 2 * r - 1), fill=255)
+    layer.paste(ball, (cx - r, cy - r), mask)
+
+
+def _bg_hard(rnd, accent):
+    img = _vgrad((16, 44, 92), (10, 28, 60))
+    d = ImageDraw.Draw(img)
+    _court(d, (44, 104, 176))
+    _ball(img, rnd.randint(300, 780), rnd.randint(170, 260), 70, accent)
+    return img
+
+
+def _bg_clay(rnd, accent):
+    img = _vgrad((184, 92, 52), (132, 58, 34))
+    d = ImageDraw.Draw(img)
+    for _ in range(9000):  # 클레이 질감
+        x, y = rnd.randrange(W), rnd.randrange(H)
+        v = rnd.randint(-22, 22)
+        d.ellipse((x, y, x + 3, y + 3), fill=(176 + v, 84 + v, 48 + v))
+    _court(d, None, line=(244, 236, 224), lw=7)
+    _ball(img, rnd.randint(300, 780), rnd.randint(170, 260), 70, accent)
+    return img
+
+
+def _bg_grass(rnd, accent):
+    img = Image.new("RGB", (W, H))
+    d = ImageDraw.Draw(img)
+    band = 90
+    for i, x in enumerate(range(0, W, band)):  # 잔디 깎은 줄무늬
+        d.rectangle((x, 0, x + band, H), fill=(30, 104, 58) if i % 2 else (38, 120, 66))
+    _court(d, None, line=(244, 248, 240), lw=7)
+    _ball(img, rnd.randint(300, 780), rnd.randint(170, 260), 70, accent)
+    return img
+
+
+def _bg_night(rnd, accent):
+    img = _vgrad((4, 8, 22), (18, 34, 70)).convert("RGBA")
+    over = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(over)
+    lights = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lights)
+    for cx in (80, W - 80):  # 양쪽 위 조명 빛 (아주 부드럽게)
+        ld.ellipse((cx - 320, -260, cx + 320, 380), fill=(255, 240, 190, 80))
+    img = Image.alpha_composite(img, lights.filter(ImageFilter.GaussianBlur(110)))
+    for _ in range(46):  # 보케
+        x, y, r = rnd.randrange(W), rnd.randrange(60, 900), rnd.randint(14, 54)
+        c = rnd.choice([(255, 238, 180), (214, 242, 74), (160, 200, 255)])
+        d.ellipse((x - r, y - r, x + r, y + r), fill=c + (rnd.randint(18, 52),))
+    img = Image.alpha_composite(img, over.filter(ImageFilter.GaussianBlur(6))).convert("RGB")
+    _ball(img, rnd.randint(380, 700), 300, 120, accent)
+    return img
+
+
+def _bg_closeup(rnd, accent):
+    img = _vgrad((10, 40, 38), (6, 18, 20)).convert("RGBA")
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse((W // 2 - 520, 40, W // 2 + 520, 960), fill=_hex(accent) + (60,))
+    img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(90)))
+    _ball(img, W // 2 + rnd.randint(-120, 120), 480, 340, accent)
+    return img.convert("RGB")
+
+
+def _bg_speed(rnd, accent):
+    img = _vgrad((12, 14, 30), (24, 20, 52)).convert("RGBA")
+    over = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(over)
+    ac = _hex(accent)
+    for _ in range(26):  # 대각선 스피드 라인
+        x = rnd.randint(-400, W)
+        w = rnd.randint(8, 46)
+        d.polygon([(x, 0), (x + w, 0), (x + w - 700, 1000), (x - 700, 1000)], fill=ac + (rnd.randint(14, 54),))
+    img = Image.alpha_composite(img, over.filter(ImageFilter.GaussianBlur(2)))
+    cx, cy = rnd.randint(620, 860), rnd.randint(220, 320)
+    for i in range(6, 0, -1):  # 공 잔상
+        t = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        _ball(t, cx - i * 90, cy + i * 52, 78, accent)
+        t.putalpha(t.getchannel("A").point(lambda a, k=i: int(a * (0.5 - k * 0.07))))
+        img = Image.alpha_composite(img, t)
+    _ball(img, cx, cy, 78, accent)
+    return img.convert("RGB")
+
+
+_STYLES = [_bg_hard, _bg_night, _bg_clay, _bg_closeup, _bg_grass, _bg_speed]
+
+
+def fallback_background(accent: str, seed: str = "") -> Image.Image:
+    """AI 이미지가 없을 때 쓰는 배경. 날짜(seed)마다 6가지 스타일을 돌아가며 쓴다."""
+    import datetime as dt
+    import random
+
+    try:
+        n = dt.date.fromisoformat(seed).toordinal()
+    except ValueError:
+        n = 0
+    rnd = random.Random(seed or "tennis")
+    return _STYLES[n % len(_STYLES)](rnd, accent).filter(ImageFilter.GaussianBlur(1.2))
 
 
 def _gradient_overlay(img: Image.Image, start: float, strength: int = 235) -> Image.Image:
