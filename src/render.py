@@ -192,6 +192,14 @@ def render_inner(cfg, bg, title: str, body: str, idx: int, total: int) -> Image.
     return img
 
 
+def _iga(word: str) -> str:
+    """주격 조사: 받침이 있으면 '이', 없으면 '가'."""
+    ch = word.strip()[-1:]
+    if "가" <= ch <= "힣":
+        return "이" if (ord(ch) - 0xAC00) % 28 else "가"
+    return "이"
+
+
 def render_outro(cfg, bg, source: str, total: int) -> Image.Image:
     accent = cfg["accent_color"]
     img = _inner_bg(bg)
@@ -200,7 +208,7 @@ def render_outro(cfg, bg, source: str, total: int) -> Image.Image:
     big = _font("bold", 76)
     d.text((MARGIN, 470), "도움이 됐다면", font=big, fill=(255, 255, 255))
     d.text((MARGIN, 570), "저장 & 팔로우", font=big, fill=_hex(accent))
-    d.text((MARGIN, 700), f"{cfg['brand_name']}이 매일 ATP 소식을 요약해요", font=_font("regular", 38), fill=(220, 225, 230))
+    d.text((MARGIN, 700), f"{cfg['brand_name']}{_iga(cfg['brand_name'])} 매일 ATP 소식을 요약해요", font=_font("regular", 38), fill=(220, 225, 230))
     d.text((MARGIN, H - 120), f"출처 {source} 기사를 요약·재구성했어요", font=_font("regular", 30), fill=(190, 196, 202))
     d.text((MARGIN, H - 76), AI_NOTE_LONG, font=_font("regular", 30), fill=(190, 196, 202))
     return img
