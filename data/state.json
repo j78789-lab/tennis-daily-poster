@@ -1,22 +1,19 @@
 {
-  "seen": [],
-  "posts": [],
-  "pending": {
-    "date": "2026-12-14",
-    "format": "carousel",
-    "hook": "질문형",
-    "title": "‘A shadow of myself:’ Kyrgios back from ban for cocaine use but with wildcard talk in the air",
-    "source": "Guardian",
-    "source_url": "https://www.theguardian.com/sport/2026/dec/12/nick-kyrgios-returns-from-ban-for-cocaine-use-australian-open-wildcard",
-    "headline": "닉 키리오스가 돌아왔다고요?",
-    "caption": "코카인 징계를 마치고 코트로 돌아온 닉 키리오스 소식입니다!\n\n오랜 공백과 부상 탓에 예전 같지 않다고 겸손한 소감을 전했는데요, 여전히 뜨거운 팬들의 환호 속에 복귀전을 성공적으로 마쳤습니다.\n\n과연 다가오는 호주오픈에서 그의 모습을 다시 볼 수 있을까요? 여러분은 키리오스의 복귀를 어떻게 보시나요?\n\n출처: Guardian 기사를 요약·재구성했어요.\n\n#테니스 #닉키리오스 #테니스뉴스 #호주오픈 #Tennis #NickKyrgios #AustralianOpen",
-    "files": [
-      "posts/2026-12-14/1.jpg",
-      "posts/2026-12-14/2.jpg",
-      "posts/2026-12-14/3.jpg",
-      "posts/2026-12-14/4.jpg",
-      "posts/2026-12-14/5.jpg",
-      "posts/2026-12-14/6.jpg"
-    ]
-  }
+  "seen": [
+    "https://www.theguardian.com/sport/2026/dec/12/nick-kyrgios-returns-from-ban-for-cocaine-use-australian-open-wildcard"
+  ],
+  "posts": [
+    {
+      "date": "2026-12-14",
+      "format": "carousel",
+      "hook": "질문형",
+      "title": "‘A shadow of myself:’ Kyrgios back from ban for cocaine use but with wildcard talk in the air",
+      "source": "Guardian",
+      "source_url": "https://www.theguardian.com/sport/2026/dec/12/nick-kyrgios-returns-from-ban-for-cocaine-use-australian-open-wildcard",
+      "media_id": "18117919244229290",
+      "permalink": "https://www.instagram.com/p/Dg5MoGgDMVP/",
+      "metrics": {}
+    }
+  ],
+  "pending": null
 }
