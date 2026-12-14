@@ -15,5 +15,17 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2026-12-15",
+    "format": "single",
+    "hook": "숫자·기록 강조형",
+    "title": "Cruz Hewitt - son of Lleyton - given Australian Open wildcard",
+    "source": "BBC Sport",
+    "source_url": "https://www.bbc.co.uk/sport/tennis/articles/c6gqxdwg2v74o",
+    "headline": "크루즈 휴이트, 호주오픈 본선행",
+    "caption": "테니스 전설 레이튼 휴이트의 아들인 18세 크루즈 휴이트가 호주오픈 본선 와일드카드를 받았습니다. 2026시즌 윔블던 주니어 결승 진출과 ATP 투어 첫 승 등 좋은 활약을 펼친 덕분인데요. 생애 첫 그랜드슬램 본선 무대를 밟게 된 그가 홈 팬들 앞에서 어떤 활약을 보여줄지 기대됩니다. 여러분은 이번 호주오픈에서 어떤 선수의 활약이 가장 기대되시나요?\n\n출처: BBC Sport 기사를 요약·재구성했어요.\n\n#테니스 #테니스뉴스 #호주오픈 #크루즈휴이트 #AustralianOpen #Tennis",
+    "files": [
+      "posts/2026-12-15/1.jpg"
+    ]
+  }
 }
