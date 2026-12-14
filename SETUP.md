@@ -45,7 +45,7 @@ git push -u origin main
 | `IG_ACCESS_TOKEN` | 인스타 액세스 토큰 |
 
 4. **Actions 탭 → daily-instagram-post → Run workflow** 에서 먼저 `dry_run` 을 켜고 실행해 보세요. 이미지는 저장소 `posts/날짜/` 에 올라와요. 괜찮으면 `dry_run` 을 끄고 한 번 더 실행해 실제로 올려 보세요.
-5. 이후엔 **매일 한국시간 20:00 경** 자동 실행돼요. 시간은 `.github/workflows/daily.yml` 의 `cron`(UTC 기준)에서 바꿔요.
+5. 이후엔 **매일 한국시간 오전 7:17 이후** 자동 실행돼요. 시간은 `.github/workflows/daily.yml` 의 `cron`(UTC 기준)에서 바꿔요.
 
 ### 3. 로컬 테스트 (선택)
 

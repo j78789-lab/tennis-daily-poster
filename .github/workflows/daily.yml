@@ -2,7 +2,7 @@ name: daily-instagram-post
 
 on:
   schedule:
-    - cron: "0 11 * * *" # 매일 11:00 UTC = 한국시간 20:00 (GitHub 사정으로 수~수십 분 늦을 수 있어요)
+    - cron: "17 22 * * *" # 22:17 UTC = 한국시간 다음 날 07:17 (GitHub 사정으로 수십 분~1시간 이상 늦을 수 있어요)
   workflow_dispatch:
     inputs:
       format:
