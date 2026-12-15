@@ -30,5 +30,17 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2026-12-16",
+    "format": "single",
+    "hook": "반전·놀람형",
+    "title": "Cruz Hewitt handed Australian Open wildcard for ‘dream’ grand slam debut",
+    "source": "Guardian",
+    "source_url": "https://www.theguardian.com/sport/2026/dec/15/cruz-hewitt-australian-open-tennis-wildcard-grand-slam-debut",
+    "headline": "설마 테니스 레전드 아들이?",
+    "caption": "호주오픈 본선 무대를 밟게 된 뜻밖의 소식이 전해졌습니다.\n\n전 세계 1위 레이튼 휴이턴의 아들 크루즈 휴이턴이 와일드카드를 받아 생애 첫 그랜드슬램 본선에 데뷔합니다.\n\n2026년 뛰어난 활약을 펼치며 세계랭킹을 끌어올린 덕분인데요.\n\n알렉세이 포피린과 베테랑 스톰 헌터도 함께 본선행 명단에 이름을 올렸습니다.\n\n홈 팬들의 열렬한 응원을 받을 호주 선수들의 활약이 기대되네요.\n\n출처: Guardian 기사를 요약·재구성했어요.\n\n#테니스 #호주오픈 #테니스뉴스 #크루즈휴이턴 #알렉세이포피린 #스톰헌터 #AustralianOpen #Tennis",
+    "files": [
+      "posts/2026-12-16/1.jpg"
+    ]
+  }
 }
