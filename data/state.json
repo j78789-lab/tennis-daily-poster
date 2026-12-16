@@ -2,7 +2,8 @@
   "seen": [
     "https://www.theguardian.com/sport/2026/dec/12/nick-kyrgios-returns-from-ban-for-cocaine-use-australian-open-wildcard",
     "https://www.bbc.co.uk/sport/tennis/articles/c6gqxdwg2v74o",
-    "https://www.theguardian.com/sport/2026/dec/15/cruz-hewitt-australian-open-tennis-wildcard-grand-slam-debut"
+    "https://www.theguardian.com/sport/2026/dec/15/cruz-hewitt-australian-open-tennis-wildcard-grand-slam-debut",
+    "https://www.bbc.co.uk/sport/tennis/articles/cwkgmj42dzp7o"
   ],
   "posts": [
     {
@@ -42,25 +43,22 @@
       "source_url": "https://www.theguardian.com/sport/2026/dec/15/cruz-hewitt-australian-open-tennis-wildcard-grand-slam-debut",
       "media_id": "17924241450469637",
       "permalink": "https://www.instagram.com/p/Dg_Nj_TD4zz/",
+      "metrics": {
+        "likes": 2,
+        "comments": 0
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "format": "carousel",
+      "hook": "담백한 뉴스형",
+      "title": "Former tennis chief banned for 18 years for match-fixing",
+      "source": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sport/tennis/articles/cwkgmj42dzp7o",
+      "media_id": "18131954395998793",
+      "permalink": "https://www.instagram.com/p/DhBtS5IEkpb/",
       "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-17",
-    "format": "carousel",
-    "hook": "담백한 뉴스형",
-    "title": "Former tennis chief banned for 18 years for match-fixing",
-    "source": "BBC Sport",
-    "source_url": "https://www.bbc.co.uk/sport/tennis/articles/cwkgmj42dzp7o",
-    "headline": "크로아티아 전 테니스 간부, 승부조작으로 18년 자격정지",
-    "caption": "테니스계에 큰 충격을 준 승부조작 사건이 발생했습니다. 크로아티아 테니스 협회 전 간부가 범죄 조직과 결탁해 와일드카드를 부정 배정하다 18년 자격정지 처분을 받았는데요. 관련 선수 역시 징계를 피하지 못했습니다. 스포츠의 공정성을 흔드는 승부조작, 어떻게 생각하시나요?\n\n출처: BBC Sport 기사를 요약·재구성했어요.\n\n#테니스 #테니스뉴스 #승부조작 #ITIA #TennisNews #MatchFixing #테니스소식",
-    "files": [
-      "posts/2026-12-17/1.jpg",
-      "posts/2026-12-17/2.jpg",
-      "posts/2026-12-17/3.jpg",
-      "posts/2026-12-17/4.jpg",
-      "posts/2026-12-17/5.jpg",
-      "posts/2026-12-17/6.jpg"
-    ]
-  }
+  "pending": null
 }
