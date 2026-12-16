@@ -16,7 +16,7 @@
   "experiment": {
     "warmup_posts": 14,
     "explore_rate": 0.25,
-    "formats": ["single", "carousel"],
+    "formats": ["carousel"],
     "hook_styles": ["질문형", "숫자·기록 강조형", "반전·놀람형", "담백한 뉴스형"]
   },
   "carousel": {"min_slides": 4, "max_slides": 6},

@@ -32,7 +32,7 @@ def choose_format(cfg: dict, posts: list[dict], forced: str | None = None) -> st
     by = defaultdict(list)
     for p in posts:
         s = score(p.get("metrics", {}))
-        if s is not None:
+        if s is not None and p["format"] in opts:  # 지금 쓰지 않는 형식의 과거 성과는 제외
             by[p["format"]].append(s)
     if random.random() < exp["explore_rate"] or len(by) < len(opts):
         return random.choice(opts)
