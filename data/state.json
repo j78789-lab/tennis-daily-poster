@@ -60,5 +60,21 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2026-12-18",
+    "format": "carousel",
+    "hook": "질문형",
+    "title": "My son’s tennis recruitment showed me why US college sports need a cap on international players | Tim Joyce",
+    "source": "Guardian",
+    "source_url": "https://www.theguardian.com/sport/2026/dec/17/college-sports-international-athletes-roster-cap-tennis",
+    "headline": "미국 대학 테니스, 외국 선수 쿼터 생기나?",
+    "caption": "미국 대학 스포츠에서 외국인 선수 비율을 제한하는 법안이 추진되면서 큰 관심을 모으고 있습니다. 디비전 1 테니스 선수 중 다수가 외국인 선수로 채워지면서 자국 학생들의 기회가 줄었다는 지적이 나옵니다. 반면 이 규정이 대학 스포츠의 경쟁력을 떨어뜨릴 수 있다는 목소리도 존재합니다. 여러분은 대학 테니스 외국인 선수 쿼터제 도입에 대해 어떻게 생각하시나요?\n\n출처: Guardian 기사를 요약·재구성했어요.\n\n#테니스 #미국대학테니스 #NCAA #테니스뉴스 #tennis #collegetennis",
+    "files": [
+      "posts/2026-12-18/1.jpg",
+      "posts/2026-12-18/2.jpg",
+      "posts/2026-12-18/3.jpg",
+      "posts/2026-12-18/4.jpg",
+      "posts/2026-12-18/5.jpg"
+    ]
+  }
 }
