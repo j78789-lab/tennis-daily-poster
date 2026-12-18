@@ -4,7 +4,8 @@
     "https://www.bbc.co.uk/sport/tennis/articles/c6gqxdwg2v74o",
     "https://www.theguardian.com/sport/2026/dec/15/cruz-hewitt-australian-open-tennis-wildcard-grand-slam-debut",
     "https://www.bbc.co.uk/sport/tennis/articles/cwkgmj42dzp7o",
-    "https://www.theguardian.com/sport/2026/dec/17/college-sports-international-athletes-roster-cap-tennis"
+    "https://www.theguardian.com/sport/2026/dec/17/college-sports-international-athletes-roster-cap-tennis",
+    "https://www.theguardian.com/sport/2026/dec/18/marketa-vondrousova-doping-ban-barred-from-attending-australian-open-2027"
   ],
   "posts": [
     {
@@ -72,25 +73,22 @@
       "source_url": "https://www.theguardian.com/sport/2026/dec/17/college-sports-international-athletes-roster-cap-tennis",
       "media_id": "18225110926356339",
       "permalink": "https://www.instagram.com/p/DhER-3pAUnP/",
+      "metrics": {
+        "likes": 1,
+        "comments": 0
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "format": "carousel",
+      "hook": "숫자·기록 강조형",
+      "title": "Wimbledon champion Marketa Vondrousova barred from Australian Open as a fan",
+      "source": "Guardian",
+      "source_url": "https://www.theguardian.com/sport/2026/dec/18/marketa-vondrousova-doping-ban-barred-from-attending-australian-open-2027",
+      "media_id": "18100323800490256",
+      "permalink": "https://www.instagram.com/p/DhG2u9Tj1yV/",
       "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-19",
-    "format": "carousel",
-    "hook": "숫자·기록 강조형",
-    "title": "Wimbledon champion Marketa Vondrousova barred from Australian Open as a fan",
-    "source": "Guardian",
-    "source_url": "https://www.theguardian.com/sport/2026/dec/18/marketa-vondrousova-doping-ban-barred-from-attending-australian-open-2027",
-    "headline": "테니스 선수 뷘드라쇼바, 호주오픈 관람 불허",
-    "caption": "도핑 징중인 마르케타 뷘드라쇼바가 호주오픈 관람마저 금지당했어요. 선수 측은 단순 관람조차 막는 것은 지나치다고 토로했는데요. 여러분은 이번 조치에 대해 어떻게 생각하시나요?\n\n출처: Guardian 기사를 요약·재구성했어요.\n\n#테니스 #테니스뉴스 #마르케타뷘드라쇼바 #호주오픈 #테니스선수 #tennis #Wimbledon #AustralianOpen",
-    "files": [
-      "posts/2026-12-19/1.jpg",
-      "posts/2026-12-19/2.jpg",
-      "posts/2026-12-19/3.jpg",
-      "posts/2026-12-19/4.jpg",
-      "posts/2026-12-19/5.jpg",
-      "posts/2026-12-19/6.jpg"
-    ]
-  }
+  "pending": null
 }
