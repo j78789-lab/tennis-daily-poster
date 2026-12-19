@@ -114,40 +114,68 @@ def _json_call(cfg: dict, prompt: str) -> dict:
     return json.loads(text)
 
 
-def pick_article(cfg: dict, candidates: list[dict]) -> int:
-    if MOCK or len(candidates) == 1:
+def pick_article(cfg: dict, candidates: list[dict], category: str = "tour") -> int | None:
+    """카테고리에 맞는 기사 번호. 적합한 기사가 없으면 None (allow_none 카테고리만)."""
+    cat = cfg["categories"][category]
+    if MOCK or (len(candidates) == 1 and not cat.get("allow_none")):
         return 0
     listing = "\n".join(
         f"{i}. [{c['source']}] {c['title']} — {c['summary'][:160]}" for i, c in enumerate(candidates)
     )
+    none_rule = "적합한 기사가 하나도 없으면 index 를 -1 로 하세요." if cat.get("allow_none") else "반드시 1개를 고르세요."
     prompt = (
-        "다음은 최신 테니스 기사 후보입니다. ATP 남자 투어(그랜드슬램·마스터스·ATP 투어·ATP 파이널스 등)와 "
-        "관련 있고, 인스타그램 팔로워가 흥미로워할 만한 기사 1개를 고르세요. "
-        "WTA 전용, 도박/배당, 단순 라이브블로그, 광고성 글은 피하세요. 남자 테니스 기사가 없으면 가장 흥미로운 테니스 기사를 고르세요.\n\n"
-        f"{listing}\n\n"
+        f"다음은 테니스 기사 후보입니다(영어 또는 한국어). 인스타그램 계정 '{cfg['brand_name']}'의 "
+        f"'{cat['label']}' 게시물로 쓸 기사 1개를 고르세요.\n\n"
+        f"[타깃 독자]\n{cfg['audience']}\n\n[선택 기준]\n{cat['pick_guide']}\n"
+        "공통: 도박/배당, 단순 라이브블로그, 광고성 글은 피하세요.\n"
+        f"{none_rule}\n\n{listing}\n\n"
         'JSON 으로만 답하세요: {"index": 번호, "reason": "한 줄 이유"}'
     )
     res = _json_call(cfg, prompt)
     idx = int(res.get("index", 0))
+    if idx == -1 and cat.get("allow_none"):
+        print(f"[정보] '{cat['label']}'에 맞는 기사가 없어요: {res.get('reason', '')}")
+        return None
     return idx if 0 <= idx < len(candidates) else 0
 
 
-def compose(cfg: dict, article: dict, text: str, fmt: str, hook: str) -> dict:
-    if MOCK:
-        return _mock_content(fmt)
+def _shape(cfg: dict, fmt: str) -> str:
     c = cfg["carousel"]
     if fmt == "carousel":
-        shape = (
+        return (
             f'"slides": [ {{"title": "소제목(14자 이내)", "body": "핵심 내용 1~2문장(70자 이내)"}} ] '
             f"(표지 다음 슬라이드 {c['min_slides']-1}~{c['max_slides']-1}개, 순서대로 이야기가 이어지게)"
         )
-    else:
-        shape = '"summary_lines": ["핵심 한 줄(30자 이내)", ...] (2~3줄)'
-    prompt = f"""당신은 한국어 테니스 뉴스 인스타그램 에디터입니다. 아래 영어 기사를 바탕으로 게시물을 만드세요.
+    return '"summary_lines": ["핵심 한 줄(30자 이내)", ...] (2~3줄)'
+
+
+def _output_spec(cfg: dict, category: str, fmt: str) -> str:
+    cat = cfg["categories"][category]
+    return f"""[출력 JSON]
+{{
+  "headline": "표지용 짧고 강한 제목 (22자 이내, 줄바꿈 없이)",
+  {_shape(cfg, fmt)},
+  "caption": "게시물 본문. 첫 줄은 시선을 끄는 한 줄, 이어서 핵심 3~4줄 요약, 마지막에 댓글·저장·공유를 유도하는 질문이나 한마디 1개. (해시태그·출처는 쓰지 마세요)",
+  "hashtags": ["#태그", ...] (10개 이내, 한국어 위주+영어 소수, 예: {cat['hashtag_hint']}),
+  "image_prompt": "영어로 쓴 배경 이미지 묘사 (주제 분위기에 맞는 장면, 실존 인물 얼굴 금지, 1~2문장)"
+}}"""
+
+
+def compose(cfg: dict, article: dict, text: str, fmt: str, hook: str, category: str = "tour") -> dict:
+    if MOCK:
+        return _mock_content(fmt)
+    cat = cfg["categories"][category]
+    prompt = f"""당신은 한국어 테니스 인스타그램 에디터입니다. 아래 기사(영어 또는 한국어)를 바탕으로 '{cat['label']}' 게시물을 만드세요.
+
+[타깃 독자]
+{cfg['audience']}
+
+[카테고리 지침]
+{cat['compose_guide']}
 
 [규칙]
 - 반드시 한국어. 선수 이름은 한국에서 통용되는 표기(예: 얀니크 신네르, 카를로스 알카라스)를 쓰고 모르면 영문 그대로.
-- 기사에 없는 사실·숫자·인용을 절대 지어내지 마세요. 불확실하면 빼세요.
+- 기사에 없는 사실·숫자·날짜·장소·가격·인용을 절대 지어내지 마세요. 불확실하면 빼세요.
 - 기사 문장을 그대로 옮기지 말고 완전히 새 문장으로 요약하세요. 직접 인용은 쓰지 마세요.
 - 말투: 친근하지만 정확한 '~했어요/~입니다' 체. 과장·낚시 금지.
 - 헤드라인 스타일: {hook}
@@ -158,15 +186,43 @@ def compose(cfg: dict, article: dict, text: str, fmt: str, hook: str) -> dict:
 본문:
 {text}
 
-[출력 JSON]
-{{
-  "headline": "표지용 짧고 강한 제목 (22자 이내, 줄바꿈 없이)",
-  {shape},
-  "caption": "게시물 본문. 첫 줄은 시선을 끄는 한 줄, 이어서 핵심 3~4줄 요약, 마지막에 댓글을 유도하는 질문 1개. (해시태그·출처는 쓰지 마세요)",
-  "hashtags": ["#태그", ...] (10개 이내, 한국어/영어 혼합, 테니스 관련),
-  "image_prompt": "영어로 쓴 배경 이미지 묘사 (기사 분위기에 맞는 장면, 실존 인물 얼굴 금지, 1~2문장)"
-}}"""
+{_output_spec(cfg, category, fmt)}"""
     return _json_call(cfg, prompt)
+
+
+_HEALTH_WORDS = ("엘보", "부상", "통증", "스트레칭", "근육", "어깨", "손목", "무릎", "풋워크")
+HEALTH_NOTE = "※ 통증이 계속되면 운동을 멈추고 전문의와 상담하세요."
+
+
+def compose_evergreen(cfg: dict, topic: str, fmt: str, hook: str, category: str = "tips") -> dict:
+    """기사 없이 '일반 테니스 상식' 주제로 쓰는 팁·룰·에티켓 게시물."""
+    if MOCK:
+        content = _mock_content(fmt)
+    else:
+        cat = cfg["categories"][category]
+        prompt = f"""당신은 한국어 테니스 인스타그램 에디터입니다. 아래 주제로 '{cat['label']}' 게시물을 만드세요.
+
+[주제]
+{topic}
+
+[타깃 독자]
+{cfg['audience']}
+
+[카테고리 지침]
+{cat['compose_guide']}
+
+[규칙]
+- 반드시 한국어, 친근하지만 정확한 '~했어요/~입니다' 체. 과장·낚시 금지.
+- 널리 알려진 일반 지식만 쓰세요. 특정 대회·단체·브랜드의 최신 규정, 정확한 수치, 통계, 연구 결과, 선수 일화는 확실하지 않으면 쓰지 마세요.
+- 규정이 대회·단체·코트마다 다를 수 있으면 그 점을 한 줄로 밝히세요.
+- 의학적 진단·치료 조언은 하지 말고 일반적인 예방 습관 수준으로만 쓰세요.
+- 헤드라인 스타일: {hook}
+
+{_output_spec(cfg, category, fmt)}"""
+        content = _json_call(cfg, prompt)
+    if any(w in topic for w in _HEALTH_WORDS):
+        content["caption"] = content["caption"].rstrip() + "\n\n" + HEALTH_NOTE
+    return content
 
 
 def generate_image(cfg: dict, prompt: str) -> Image.Image | None:

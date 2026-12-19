@@ -1,21 +1,20 @@
 name: daily-instagram-post
 
+# 하루 게시 계획(src/plan.py): 아침 1회 + 낮 시간대 불규칙 2회.
+# 정확한 시각은 날짜마다 달라서, 30분마다 깨어나 '지금 올릴 차례인가?'만 확인하고 아니면 바로 끝낸다.
 on:
   schedule:
-    - cron: "17 22 * * *" # 22:17 UTC = 한국시간 다음 날 07:17 (GitHub 사정으로 수십 분~1시간 이상 늦을 수 있어요)
+    - cron: "7,37 21-23 * * *" # UTC 21:07~23:37 = 한국시간 06:07~08:37
+    - cron: "7,37 0-11 * * *"  # UTC 00:07~11:37 = 한국시간 09:07~20:37 (GitHub 사정으로 늦을 수 있어요)
   workflow_dispatch:
     inputs:
-      format:
-        description: "게시물 형식 (auto = 실험 로직이 선택)"
+      category:
+        description: "카테고리 (auto = 가중 무작위). 수동 실행은 계획과 별개로 1개를 바로 올려요"
         type: choice
-        options: [auto, single, carousel]
+        options: [auto, tour, gear, tips, local]
         default: auto
       dry_run:
         description: "만들기만 하고 인스타에는 올리지 않기"
-        type: boolean
-        default: false
-      force:
-        description: "오늘 이미 올렸어도 다시 만들기"
         type: boolean
         default: false
 
@@ -42,41 +41,58 @@ jobs:
           python-version: "3.11"
           cache: pip
 
+      - name: 지금 올릴 차례인지 확인
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          CATEGORY: ${{ inputs.category }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            { echo "due=true"; echo "slot="; echo "category=${CATEGORY:-auto}"; } >> "$GITHUB_OUTPUT"
+          else
+            python -m src.plan >> "$GITHUB_OUTPUT"
+            echo "category=auto" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: 한글 폰트 + 의존성 설치
+        if: steps.plan.outputs.due == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk
           pip install -r requirements.txt
 
       - name: 기사 수집 → 요약 → 이미지 생성
+        if: steps.plan.outputs.due == 'true'
         env:
-          FORMAT: ${{ inputs.format }}
-          FORCE: ${{ inputs.force }}
+          SLOT: ${{ steps.plan.outputs.slot }}
+          CATEGORY: ${{ steps.plan.outputs.category }}
         run: |
-          ARGS=""
-          if [ -n "$FORMAT" ] && [ "$FORMAT" != "auto" ]; then ARGS="--format $FORMAT"; fi
-          if [ "$FORCE" = "true" ]; then ARGS="$ARGS --force"; fi
+          ARGS="--category ${CATEGORY:-auto}"
+          if [ -n "$SLOT" ]; then ARGS="$ARGS --slot $SLOT"; fi
           python -m src.main generate $ARGS
 
       # 인스타그램은 '공개 URL'의 이미지만 가져갈 수 있어서, 먼저 저장소에 올려 URL 을 만든다
       - name: 이미지·상태 커밋
+        if: steps.plan.outputs.due == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add posts data
-          git diff --cached --quiet || git commit -m "post: $(date -u +%F) 생성"
+          git diff --cached --quiet || git commit -m "post: $(TZ=Asia/Seoul date +%F-%H%M) 생성"
           git pull --rebase -q
           git push
 
       - name: 인스타그램 업로드
-        if: ${{ inputs.dry_run != true }}
+        if: ${{ steps.plan.outputs.due == 'true' && inputs.dry_run != true }}
         run: python -m src.main publish
 
       - name: 성과 수집 (실패해도 계속)
+        if: steps.plan.outputs.due == 'true'
         continue-on-error: true
         run: python -m src.main insights
 
       - name: 게시 기록 커밋
+        if: steps.plan.outputs.due == 'true'
         run: |
           git add data
           git diff --cached --quiet || git commit -m "data: 게시 기록·성과 갱신"

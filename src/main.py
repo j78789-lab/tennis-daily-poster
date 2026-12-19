@@ -1,8 +1,9 @@
 """사용법:  python -m src.main <명령>
-  generate [--format single|carousel] [--force]   기사 수집 → 요약 → 이미지 생성 → posts/ 에 저장
+  generate [--category auto|tour|gear|tips|local] [--slot N]   카테고리 선택 → 기사 수집·요약(또는 팁 작성) → 이미지 생성 → posts/ 에 저장
   publish                                          대기 중인 게시물을 인스타그램에 업로드
   insights                                         최근 게시물 성과 수집 + 리포트 출력
   check                                            인스타 토큰·계정 연결 확인 (게시 안 함)
+  demographics                                     팔로워 연령·성별 분포 조회 (팔로워 100명 이상일 때만 제공됨)
 환경변수 MOCK=1 이면 Gemini 호출 없이 샘플로 동작(오프라인 테스트).
 """
 import argparse
@@ -24,65 +25,95 @@ def load_dotenv() -> None:
             os.environ.setdefault(k.strip(), v.strip())
 
 
-def build_caption(cfg: dict, content: dict, source: str, ai_used: bool = True) -> str:
+def build_caption(cfg: dict, content: dict, footer_core: str, ai_used: bool = True) -> str:
     tags = " ".join(content.get("hashtags", [])[: cfg["hashtags_max"]])
-    footer = f"출처: {source} 기사를 요약·재구성했어요" + (" · 이미지는 AI로 생성되었습니다." if ai_used else ".")
+    footer = footer_core + (" · 이미지는 AI로 생성되었습니다." if ai_used else ".")
     return f"{content['caption'].strip()}\n\n{footer}\n\n{tags}".strip()[:2200]
+
+
+def _choose_source(cfg: dict, state: dict, order: list[str]):
+    """카테고리 순서대로 시도해, 쓸 수 있는 (카테고리, 기사)를 찾는다. 기사가 필요 없는 카테고리는 기사=None."""
+    for cat in order:
+        cc = cfg["categories"][cat]
+        if not cc["needs_source"]:
+            return cat, None
+        cands = sources.collect(cfg, state["seen"], cc["feeds"], cc.get("lookback_hours"))
+        if not cands:
+            print(f"[정보] '{cc['label']}' 후보 기사가 없어요. 다음 카테고리로 넘어가요.")
+            continue
+        idx = llm.pick_article(cfg, cands, cat)
+        if idx is None:
+            continue
+        return cat, cands[idx]
+    raise SystemExit("올릴 수 있는 카테고리가 없어요.")
 
 
 def cmd_generate(cfg: dict, args) -> None:
     state = st.load()
     today = st.today_kst()
-    if not args.force and any(p["date"] == today for p in state["posts"]):
-        print(f"오늘({today}) 이미 게시했어요. 다시 만들려면 --force")
-        return
-
-    candidates = sources.collect(cfg, state["seen"])
-    if not candidates:
-        raise SystemExit("새 기사 후보가 없어요. (모든 피드가 실패했거나 새 기사가 없음)")
-    article = candidates[llm.pick_article(cfg, candidates)]
-    print(f"선택한 기사: [{article['source']}] {article['title']}")
+    slot = args.slot if args.slot is not None else "manual"
+    forced = "tour" if slot == "0" else (None if args.category in (None, "auto") else args.category)
+    order = experiment.category_order(cfg, state["posts"], today, forced)
+    category, article = _choose_source(cfg, state, order)
+    cc = cfg["categories"][category]
 
     fmt = experiment.choose_format(cfg, state["posts"], args.format)
     hook = experiment.choose_hook(cfg, state["posts"])
-    print(f"형식={fmt}  헤드라인 스타일={hook}")
+    print(f"슬롯={slot}  카테고리={cc['label']}  형식={fmt}  헤드라인 스타일={hook}")
 
-    text = sources.fetch_article_text(article["link"], article["summary"]) or article["summary"]
-    content = llm.compose(cfg, article, text, fmt, hook)
+    if article:
+        print(f"선택한 기사: [{article['source']}] {article['title']}")
+        text = sources.fetch_article_text(article["link"], article["summary"]) or article["summary"]
+        content = llm.compose(cfg, article, text, fmt, hook, category)
+        src = article["source"]
+        footer_core = f"출처: {src} 기사를 요약·재구성했어요"
+        outro_note = None
+        title, link = article["title"], article["link"]
+    else:
+        topic = experiment.pick_topic(cfg, state["posts"])
+        print(f"선택한 주제: {topic}")
+        content = llm.compose_evergreen(cfg, topic, fmt, hook, category)
+        src = "테니스 일반 상식"
+        footer_core = "일반적인 테니스 상식을 AI가 정리했어요. 규정은 대회·단체마다 다를 수 있어요"
+        outro_note = "일반 상식을 정리한 내용이에요. 규정은 달라질 수 있어요"
+        title, link = topic, ""
 
     bg = llm.generate_image(cfg, content["image_prompt"])
     ai_used = bg is not None
     if not ai_used:
-        bg = render.fallback_background(cfg["accent_color"], today)
+        variant = int(slot) if slot.isdigit() else 3
+        bg = render.fallback_background(cfg["accent_color"], today, variant)
         render.AI_NOTE = render.AI_NOTE_LONG = ""
 
-    src = article["source"]
     if fmt == "carousel":
         slides = content["slides"][: cfg["carousel"]["max_slides"] - 2]
         total = len(slides) + 2
-        imgs = [render.render_cover(cfg, bg, content["headline"], src, total)]
-        imgs += [render.render_inner(cfg, bg, s["title"], s["body"], i + 2, total) for i, s in enumerate(slides)]
-        imgs.append(render.render_outro(cfg, bg, src, total))
+        imgs = [render.render_cover(cfg, bg, content["headline"], src, total, cc["tag"])]
+        imgs += [render.render_inner(cfg, bg, sl["title"], sl["body"], i + 2, total) for i, sl in enumerate(slides)]
+        imgs.append(render.render_outro(cfg, bg, src, total, outro_note))
     else:
         imgs = [render.render_single(cfg, bg, content["headline"], content["summary_lines"][:3], src)]
 
-    out_dir = st.POSTS_DIR / today
-    shutil.rmtree(out_dir, ignore_errors=True)  # --force 재생성 시 이전 슬라이드 찌꺼기 방지
+    sub = f"s{slot}" if slot.isdigit() else f"m{dt.datetime.now(st.KST):%H%M}"
+    out_dir = st.POSTS_DIR / today / sub
+    shutil.rmtree(out_dir, ignore_errors=True)  # 재생성 시 이전 슬라이드 찌꺼기 방지
     rels = []
     for i, img in enumerate(imgs, 1):
         path = out_dir / f"{i}.jpg"
         render.save_jpeg(img, path)
-        rels.append(f"posts/{today}/{i}.jpg")
+        rels.append(f"posts/{today}/{sub}/{i}.jpg")
 
     state["pending"] = {
         "date": today,
+        "slot": int(slot) if slot.isdigit() else "manual",
+        "category": category,
         "format": fmt,
         "hook": hook,
-        "title": article["title"],
+        "title": title,
         "source": src,
-        "source_url": article["link"],
+        "source_url": link,
         "headline": content["headline"],
-        "caption": build_caption(cfg, content, src, ai_used),
+        "caption": build_caption(cfg, content, footer_core, ai_used),
         "files": rels,
     }
     st.save(state)
@@ -115,11 +146,14 @@ def cmd_publish(cfg: dict, args) -> None:
         media_id = client.publish_single(urls[0], p["caption"])
 
     state["posts"].append({
-        "date": p["date"], "format": p["format"], "hook": p["hook"], "title": p["title"],
+        "date": p["date"], "slot": p.get("slot", 0), "category": p.get("category", "tour"),
+        "posted_at": dt.datetime.now(st.KST).isoformat(timespec="seconds"),
+        "format": p["format"], "hook": p["hook"], "title": p["title"],
         "source": p["source"], "source_url": p["source_url"], "media_id": media_id,
         "permalink": client.permalink(media_id), "metrics": {},
     })
-    state["seen"].append(p["source_url"])
+    if p["source_url"]:
+        state["seen"].append(p["source_url"])
     state["pending"] = None
     st.save(state)
     print(f"게시 완료: {media_id}  {state['posts'][-1]['permalink']}")
@@ -150,20 +184,41 @@ def cmd_check(cfg: dict, args) -> None:
     print(f"연결 OK: @{d.get('username')} (게시물 {d.get('media_count')}개)")
 
 
+def cmd_demographics(cfg: dict, args) -> None:
+    """팔로워 연령·성별 분포(인스타가 팔로워 100명 이상일 때만 제공). audience 추정을 고칠 때 참고."""
+    from . import instagram as ig
+
+    client = ig.Instagram()
+    for breakdown, label in (("age", "연령대"), ("gender", "성별")):
+        try:
+            d = client._call("GET", f"{client.uid}/insights", metric="follower_demographics",
+                             period="lifetime", metric_type="total_value", breakdown=breakdown)
+            rows = d["data"][0]["total_value"]["breakdowns"][0]["results"]
+            tot = sum(r["value"] for r in rows) or 1
+            print(f"[{label}]")
+            for r in sorted(rows, key=lambda r: -r["value"]):
+                print(f"  {'/'.join(r['dimension_values']):<8} {r['value']:>5}명 ({r['value'] / tot:.0%})")
+        except Exception as e:
+            print(f"[{label}] 조회 실패 (팔로워 100명 미만이거나 권한 문제일 수 있어요): {e}")
+
+
 def main() -> None:
     load_dotenv()
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("generate")
     g.add_argument("--format", choices=["single", "carousel"])
-    g.add_argument("--force", action="store_true")
+    g.add_argument("--category", choices=["auto", "tour", "gear", "tips", "local"], default="auto")
+    g.add_argument("--slot", help="계획된 슬롯 번호(0=아침). 비우면 수동 게시")
+    g.add_argument("--force", action="store_true", help="(예전 옵션, 이제 무시돼요)")
     sub.add_parser("publish")
     sub.add_parser("insights")
     sub.add_parser("check")
+    sub.add_parser("demographics")
     args = ap.parse_args()
     cfg = st.load_config()
     {"generate": cmd_generate, "publish": cmd_publish, "insights": cmd_insights,
-     "check": cmd_check}[args.cmd](cfg, args)
+     "check": cmd_check, "demographics": cmd_demographics}[args.cmd](cfg, args)
 
 
 if __name__ == "__main__":

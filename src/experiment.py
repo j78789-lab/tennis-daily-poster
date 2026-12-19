@@ -43,9 +43,49 @@ def choose_hook(cfg: dict, posts: list[dict]) -> str:
     return _least_used(cfg["experiment"]["hook_styles"], [p.get("hook", "") for p in posts])
 
 
+def category_order(cfg: dict, posts: list[dict], date: str, forced: str | None = None) -> list[str]:
+    """이번 게시물에 시도할 카테고리 순서(가중 무작위). 앞에서부터 시도하고 안 되면 다음으로 넘어간다.
+
+    - 기본 가중치는 config(타깃 추정 기반). 성과가 쌓이면(카테고리당 3개 이상) 반응 좋은 쪽 가중치를 올린다.
+    - 오늘 이미 올린 카테고리는 가중치를 크게 낮춰 하루 안에 다양하게 나오게 한다.
+    """
+    cats = cfg["categories"]
+    w = {k: float(cats[k]["weight"]) for k in cats}
+    by = defaultdict(list)
+    for p in posts:
+        sc = score(p.get("metrics", {}))
+        if sc is not None and p.get("category") in w:
+            by[p["category"]].append(sc)
+    avg = {k: sum(v) / len(v) for k, v in by.items() if len(v) >= 3}
+    if len(avg) >= 2 and sum(avg.values()) > 0:
+        mean = sum(avg.values()) / len(avg)
+        for k, v in avg.items():
+            w[k] *= max(0.5, min(2.0, v / mean))
+    for p in posts:
+        if p["date"] == date and p.get("category") in w:
+            w[p["category"]] *= 0.15
+    order, pool = [], dict(w)
+    if forced and forced in cats:
+        order.append(forced)
+        pool.pop(forced)
+    while pool:
+        keys = list(pool)
+        k = random.choices(keys, weights=[pool[x] for x in keys])[0]
+        order.append(k)
+        pool.pop(k)
+    return order
+
+
+def pick_topic(cfg: dict, posts: list[dict]) -> str:
+    """팁·룰 카테고리의 주제: 아직 안 쓴 것 중 무작위(다 쓰면 처음부터)."""
+    used = {p.get("title") for p in posts if p.get("category") == "tips"}
+    left = [t for t in cfg["tips_topics"] if t not in used] or list(cfg["tips_topics"])
+    return random.choice(left)
+
+
 def report(posts: list[dict]) -> str:
     lines = []
-    for key, label in (("format", "형식"), ("hook", "헤드라인 스타일")):
+    for key, label in (("format", "형식"), ("category", "카테고리"), ("hook", "헤드라인 스타일")):
         by = defaultdict(list)
         for p in posts:
             s = score(p.get("metrics", {}))

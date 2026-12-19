@@ -215,7 +215,7 @@ def _bg_speed(rnd, accent):
 _STYLES = [_bg_hard, _bg_night, _bg_clay, _bg_closeup, _bg_grass, _bg_speed]
 
 
-def fallback_background(accent: str, seed: str = "") -> Image.Image:
+def fallback_background(accent: str, seed: str = "", variant: int = 0) -> Image.Image:
     """AI 이미지가 없을 때 쓰는 배경. 날짜(seed)마다 6가지 스타일을 돌아가며 쓴다."""
     import datetime as dt
     import random
@@ -224,8 +224,8 @@ def fallback_background(accent: str, seed: str = "") -> Image.Image:
         n = dt.date.fromisoformat(seed).toordinal()
     except ValueError:
         n = 0
-    rnd = random.Random(seed or "tennis")
-    return _STYLES[n % len(_STYLES)](rnd, accent).filter(ImageFilter.GaussianBlur(1.2))
+    rnd = random.Random(f"{seed}-{variant}" if seed else "tennis")
+    return _STYLES[(n + 2 * variant) % len(_STYLES)](rnd, accent).filter(ImageFilter.GaussianBlur(1.2))
 
 
 def _gradient_overlay(img: Image.Image, start: float, strength: int = 235) -> Image.Image:
@@ -272,7 +272,7 @@ def render_single(cfg, bg, headline: str, lines: list[str], source: str) -> Imag
     return img
 
 
-def render_cover(cfg, bg, headline: str, source: str, total: int) -> Image.Image:
+def render_cover(cfg, bg, headline: str, source: str, total: int, tag: str = "") -> Image.Image:
     accent = cfg["accent_color"]
     img = _gradient_overlay(cover_crop(bg), 0.40)
     d = ImageDraw.Draw(img)
@@ -281,6 +281,12 @@ def render_cover(cfg, bg, headline: str, source: str, total: int) -> Image.Image
     head_font, head_lines, hs = _fit(d, headline, "bold", max_w, 400, 104, 60, 1.2)
     y = H - 210 - len(head_lines) * int(hs * 1.2)
     d.rectangle((MARGIN, y - 36, MARGIN + 110, y - 26), fill=_hex(accent))
+    if tag:  # 카테고리 표시(알약 모양)
+        tf = _font("bold", 32)
+        tw = d.textlength(tag, font=tf)
+        ty = y - 118
+        d.rounded_rectangle((MARGIN, ty, MARGIN + tw + 48, ty + 58), radius=29, fill=_hex(accent))
+        d.text((MARGIN + 24, ty + 8), tag, font=tf, fill=(10, 16, 20))
     _draw_lines(d, head_lines, head_font, MARGIN, y, (255, 255, 255), hs, 1.2)
     sub = _font("bold", 36)
     d.text((MARGIN, H - 130), "옆으로 넘겨서 확인  →", font=sub, fill=_hex(accent))
@@ -318,7 +324,7 @@ def _iga(word: str) -> str:
     return "이"
 
 
-def render_outro(cfg, bg, source: str, total: int) -> Image.Image:
+def render_outro(cfg, bg, source: str, total: int, note: str | None = None) -> Image.Image:
     accent = cfg["accent_color"]
     img = _inner_bg(bg)
     d = ImageDraw.Draw(img)
@@ -326,8 +332,8 @@ def render_outro(cfg, bg, source: str, total: int) -> Image.Image:
     big = _font("bold", 76)
     d.text((MARGIN, 470), "도움이 됐다면", font=big, fill=(255, 255, 255))
     d.text((MARGIN, 570), "저장 & 팔로우", font=big, fill=_hex(accent))
-    d.text((MARGIN, 700), f"{cfg['brand_name']}{_iga(cfg['brand_name'])} 매일 ATP 소식을 요약해요", font=_font("regular", 38), fill=(220, 225, 230))
-    d.text((MARGIN, H - 120), f"출처 {source} 기사를 요약·재구성했어요", font=_font("regular", 30), fill=(190, 196, 202))
+    d.text((MARGIN, 700), f"{cfg['brand_name']}{_iga(cfg['brand_name'])} 매일 테니스 소식과 팁을 전해요", font=_font("regular", 38), fill=(220, 225, 230))
+    d.text((MARGIN, H - 120), note or f"출처 {source} 기사를 요약·재구성했어요", font=_font("regular", 30), fill=(190, 196, 202))
     d.text((MARGIN, H - 76), AI_NOTE_LONG, font=_font("regular", 30), fill=(190, 196, 202))
     return img
 
