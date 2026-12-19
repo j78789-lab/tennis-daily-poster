@@ -5,7 +5,8 @@
     "https://www.theguardian.com/sport/2026/dec/15/cruz-hewitt-australian-open-tennis-wildcard-grand-slam-debut",
     "https://www.bbc.co.uk/sport/tennis/articles/cwkgmj42dzp7o",
     "https://www.theguardian.com/sport/2026/dec/17/college-sports-international-athletes-roster-cap-tennis",
-    "https://www.theguardian.com/sport/2026/dec/18/marketa-vondrousova-doping-ban-barred-from-attending-australian-open-2027"
+    "https://www.theguardian.com/sport/2026/dec/18/marketa-vondrousova-doping-ban-barred-from-attending-australian-open-2027",
+    "http://www.tennispeople.kr/news/articleView.html"
   ],
   "posts": [
     {
@@ -87,27 +88,25 @@
       "source_url": "https://www.theguardian.com/sport/2026/dec/18/marketa-vondrousova-doping-ban-barred-from-attending-australian-open-2027",
       "media_id": "18100323800490256",
       "permalink": "https://www.instagram.com/p/DhG2u9Tj1yV/",
+      "metrics": {
+        "likes": 3,
+        "comments": 0
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "slot": 0,
+      "category": "tour",
+      "posted_at": "2026-12-20T07:29:49+09:00",
+      "format": "carousel",
+      "hook": "담백한 뉴스형",
+      "title": "국가대표 남지성, 발리캠프 수익금 후배들에게 환원…한국 테니스에 ‘나눔의 선순환’ 실천",
+      "source": "테니스피플",
+      "source_url": "http://www.tennispeople.kr/news/articleView.html",
+      "media_id": "18137405059828735",
+      "permalink": "https://www.instagram.com/p/DhJZ1ZlGqgA/",
       "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-20",
-    "slot": 0,
-    "category": "tour",
-    "format": "carousel",
-    "hook": "담백한 뉴스형",
-    "title": "국가대표 남지성, 발리캠프 수익금 후배들에게 환원…한국 테니스에 ‘나눔의 선순환’ 실천",
-    "source": "테니스피플",
-    "source_url": "http://www.tennispeople.kr/news/articleView.html",
-    "headline": "국가대표 남지성, 훈훈한 후배 사랑",
-    "caption": "국가대표 남지성 선수가 뜻깊은 후원 소식을 전해왔어요. 발리캠프 수익금을 주니어 후배들에게 아낌없이 환원하며 훈훈함을 더했답니다. 현역 선수의 따뜻한 재능기부와 나눔, 정말 멋지지 않나요? 여러분도 남지성 선수의 선한 영향력에 박수를 보내주세요!\n\n출처: 테니스피플 기사를 요약·재구성했어요.\n\n#테니스 #남지성 #국가대표 #테니스선수 #주니어테니스 #테니스뉴스 #선한영향력 #테니스스타그램 #tennis",
-    "files": [
-      "posts/2026-12-20/s0/1.jpg",
-      "posts/2026-12-20/s0/2.jpg",
-      "posts/2026-12-20/s0/3.jpg",
-      "posts/2026-12-20/s0/4.jpg",
-      "posts/2026-12-20/s0/5.jpg",
-      "posts/2026-12-20/s0/6.jpg"
-    ]
-  }
+  "pending": null
 }
