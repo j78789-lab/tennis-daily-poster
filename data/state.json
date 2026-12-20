@@ -7,7 +7,8 @@
     "https://www.theguardian.com/sport/2026/dec/17/college-sports-international-athletes-roster-cap-tennis",
     "https://www.theguardian.com/sport/2026/dec/18/marketa-vondrousova-doping-ban-barred-from-attending-australian-open-2027",
     "http://www.tennispeople.kr/news/articleView.html",
-    "https://www.tennisnerd.net/gear/apparel/first-look-the-2027-tennis-apparel-collections-are-landing/71238"
+    "https://www.tennisnerd.net/gear/apparel/first-look-the-2027-tennis-apparel-collections-are-landing/71238",
+    "https://www.tennisnerd.net/gear/strings/best-strings-for-the-yonex-muse-100/71245"
   ],
   "posts": [
     {
@@ -106,7 +107,10 @@
       "source_url": "http://www.tennispeople.kr/news/articleView.html",
       "media_id": "18137405059828735",
       "permalink": "https://www.instagram.com/p/DhJZ1ZlGqgA/",
-      "metrics": {}
+      "metrics": {
+        "likes": 1,
+        "comments": 0
+      }
     },
     {
       "date": "2026-12-20",
@@ -120,7 +124,10 @@
       "source_url": "https://www.tennisnerd.net/gear/apparel/first-look-the-2027-tennis-apparel-collections-are-landing/71238",
       "media_id": "18035044682690956",
       "permalink": "https://www.instagram.com/p/DhJ916-DJwv/",
-      "metrics": {}
+      "metrics": {
+        "likes": 2,
+        "comments": 0
+      }
     },
     {
       "date": "2026-12-20",
@@ -134,27 +141,25 @@
       "source_url": "",
       "media_id": "18139667320877076",
       "permalink": "https://www.instagram.com/p/DhKaRv8HGj5/",
+      "metrics": {
+        "likes": 4,
+        "comments": 0
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "slot": 0,
+      "category": "gear",
+      "posted_at": "2026-12-21T07:44:31+09:00",
+      "format": "carousel",
+      "hook": "담백한 뉴스형",
+      "title": "Best Strings for the Yonex Muse 100 (2026): Comfort, Spin and Control Tested",
+      "source": "Tennis Nerd",
+      "source_url": "https://www.tennisnerd.net/gear/strings/best-strings-for-the-yonex-muse-100/71245",
+      "media_id": "18198122551402973",
+      "permalink": "https://www.instagram.com/p/DhMAUWzEsKL/",
       "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-21",
-    "slot": 0,
-    "category": "gear",
-    "format": "carousel",
-    "hook": "담백한 뉴스형",
-    "title": "Best Strings for the Yonex Muse 100 (2026): Comfort, Spin and Control Tested",
-    "source": "Tennis Nerd",
-    "source_url": "https://www.tennisnerd.net/gear/strings/best-strings-for-the-yonex-muse-100/71245",
-    "headline": "요넥스 뮤즈 100 스트링 추천",
-    "caption": "요넥스 뮤즈 100의 매력을 살려줄 맞춤형 스트링 조합을 확인해 보세요. 라켓의 특성에 맞는 스트링을 선택하면 팔의 부담을 줄이고 컨트롤을 높일 수 있습니다. 여러분은 평소 어떤 스트링을 주로 사용하시나요?\n\n출처: Tennis Nerd 기사를 요약·재구성했어요.\n\n#테니스스트링 #요넥스뮤즈100 #테니스장비 #테니스라켓 #테린이 #테니스용품 #테니스동호인 #테니스정보",
-    "files": [
-      "posts/2026-12-21/s0/1.jpg",
-      "posts/2026-12-21/s0/2.jpg",
-      "posts/2026-12-21/s0/3.jpg",
-      "posts/2026-12-21/s0/4.jpg",
-      "posts/2026-12-21/s0/5.jpg",
-      "posts/2026-12-21/s0/6.jpg"
-    ]
-  }
+  "pending": null
 }
