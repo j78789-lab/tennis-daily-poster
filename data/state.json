@@ -121,26 +121,21 @@
       "media_id": "18035044682690956",
       "permalink": "https://www.instagram.com/p/DhJ916-DJwv/",
       "metrics": {}
+    },
+    {
+      "date": "2026-12-20",
+      "slot": 2,
+      "category": "tips",
+      "posted_at": "2026-12-20T16:52:57+09:00",
+      "format": "carousel",
+      "hook": "숫자·기록 강조형",
+      "title": "스매시 타이밍 잡는 법",
+      "source": "테니스 일반 상식",
+      "source_url": "",
+      "media_id": "18139667320877076",
+      "permalink": "https://www.instagram.com/p/DhKaRv8HGj5/",
+      "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-20",
-    "slot": 2,
-    "category": "tips",
-    "format": "carousel",
-    "hook": "숫자·기록 강조형",
-    "title": "스매시 타이밍 잡는 법",
-    "source": "테니스 일반 상식",
-    "source_url": "",
-    "headline": "스매시 타이밍 잡는 법 3단계",
-    "caption": "로브만 오면 왠지 마음이 급해지고 스매시가 마음대로 안 되셨나요? 오늘 알려드린 3단계로 손가락과 타점만 기억해보세요. 훨씬 여유롭게 스매시를 성공시킬 수 있습니다. 저장해 두고 다음 레슨이나 경기 전에 꼭 꺼내보세요! 오늘 스매시 연습 누구랑 같이 하고 싶으신가요?\n\n일반적인 테니스 상식을 AI가 정리했어요. 규정은 대회·단체마다 다를 수 있어요.\n\n#테린이 #테니스레슨 #테니스팁 #스매시 #테니스자세 #테니스동호인 #테린이탈출 #tennis #smash #tennisdrills",
-    "files": [
-      "posts/2026-12-20/s2/1.jpg",
-      "posts/2026-12-20/s2/2.jpg",
-      "posts/2026-12-20/s2/3.jpg",
-      "posts/2026-12-20/s2/4.jpg",
-      "posts/2026-12-20/s2/5.jpg",
-      "posts/2026-12-20/s2/6.jpg"
-    ]
-  }
+  "pending": null
 }
