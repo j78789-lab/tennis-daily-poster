@@ -6,7 +6,8 @@
     "https://www.bbc.co.uk/sport/tennis/articles/cwkgmj42dzp7o",
     "https://www.theguardian.com/sport/2026/dec/17/college-sports-international-athletes-roster-cap-tennis",
     "https://www.theguardian.com/sport/2026/dec/18/marketa-vondrousova-doping-ban-barred-from-attending-australian-open-2027",
-    "http://www.tennispeople.kr/news/articleView.html"
+    "http://www.tennispeople.kr/news/articleView.html",
+    "https://www.tennisnerd.net/gear/apparel/first-look-the-2027-tennis-apparel-collections-are-landing/71238"
   ],
   "posts": [
     {
@@ -106,26 +107,21 @@
       "media_id": "18137405059828735",
       "permalink": "https://www.instagram.com/p/DhJZ1ZlGqgA/",
       "metrics": {}
+    },
+    {
+      "date": "2026-12-20",
+      "slot": 1,
+      "category": "gear",
+      "posted_at": "2026-12-20T12:44:23+09:00",
+      "format": "carousel",
+      "hook": "반전·놀람형",
+      "title": "First look: The 2027 tennis apparel collections are landing",
+      "source": "Tennis Nerd",
+      "source_url": "https://www.tennisnerd.net/gear/apparel/first-look-the-2027-tennis-apparel-collections-are-landing/71238",
+      "media_id": "18035044682690956",
+      "permalink": "https://www.instagram.com/p/DhJ916-DJwv/",
+      "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-20",
-    "slot": 1,
-    "category": "gear",
-    "format": "carousel",
-    "hook": "반전·놀람형",
-    "title": "First look: The 2027 tennis apparel collections are landing",
-    "source": "Tennis Nerd",
-    "source_url": "https://www.tennisnerd.net/gear/apparel/first-look-the-2027-tennis-apparel-collections-are-landing/71238",
-    "headline": "벌써 나온 2027 신상 테니스룩?",
-    "caption": "아직 시즌이 시작되기도 전에 2027년 신상 테니스 의류들이 벌써 매장에 풀리고 있습니다. 나이키와 라코스테, 아디다스까지 각 브랜드마다 확고한 개성을 담은 컬렉션을 선보였는데요. 넉넉한 핏부터 클래식한 레트로 감성까지 취향에 따라 골라보는 재미가 있겠어요. 여러분은 올해 어떤 브랜드의 디자인이 가장 마음에 드시나요?\n\n출처: Tennis Nerd 기사를 요약·재구성했어요.\n\n#테니스룩 #테니스신상 #테니스패션 #나이키테니스 #라코스테테니스 #아디다스테니스 #테니스웨어 #테린이 #테니스코디 #tennisapparel",
-    "files": [
-      "posts/2026-12-20/s1/1.jpg",
-      "posts/2026-12-20/s1/2.jpg",
-      "posts/2026-12-20/s1/3.jpg",
-      "posts/2026-12-20/s1/4.jpg",
-      "posts/2026-12-20/s1/5.jpg",
-      "posts/2026-12-20/s1/6.jpg"
-    ]
-  }
+  "pending": null
 }
