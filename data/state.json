@@ -189,5 +189,23 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2026-12-22",
+    "slot": 0,
+    "category": "tour",
+    "format": "carousel",
+    "hook": "질문형",
+    "title": "US to host Billie Jean King Cup Finals from 2027",
+    "source": "BBC Sport",
+    "source_url": "https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo",
+    "headline": "빌리 진 킹 컵이 미국으로?",
+    "caption": "국가대항전 빌리 진 킹 컵 파이널스가 2027년부터 미국에서 개최된다는 소식입니다. 최다 우승 기록을 보유한 미국에서 오랜만에 열리는 만큼 팬들의 기대를 모으고 있어요. 구체적인 개최 도시는 추후 공개될 예정입니다. 여러분은 국가대항전에서 가장 응원하는 나라가 어디인가요?\n\n출처: BBC Sport 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#테니스 #빌리진킹컵 #테니스뉴스 #여자테니스 #테니스대회 #테니스팬 #테니스스타그램",
+    "files": [
+      "posts/2026-12-22/s0/1.jpg",
+      "posts/2026-12-22/s0/2.jpg",
+      "posts/2026-12-22/s0/3.jpg",
+      "posts/2026-12-22/s0/4.jpg",
+      "posts/2026-12-22/s0/5.jpg"
+    ]
+  }
 }
