@@ -142,7 +142,7 @@
       "media_id": "18139667320877076",
       "permalink": "https://www.instagram.com/p/DhKaRv8HGj5/",
       "metrics": {
-        "likes": 5,
+        "likes": 6,
         "comments": 0
       }
     },
@@ -173,26 +173,21 @@
       "media_id": "18059131523815201",
       "permalink": "https://www.instagram.com/p/DhMbDRoCbEy/",
       "metrics": {}
+    },
+    {
+      "date": "2026-12-21",
+      "slot": 2,
+      "category": "tips",
+      "posted_at": "2026-12-21T17:42:37+09:00",
+      "format": "carousel",
+      "hook": "반전·놀람형",
+      "title": "오버그립 감는 법과 교체 주기",
+      "source": "테니스 일반 상식",
+      "source_url": "",
+      "media_id": "17934053763183332",
+      "permalink": "https://www.instagram.com/p/DhNExItGAB5/",
+      "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-21",
-    "slot": 2,
-    "category": "tips",
-    "format": "carousel",
-    "hook": "반전·놀람형",
-    "title": "오버그립 감는 법과 교체 주기",
-    "source": "테니스 일반 상식",
-    "source_url": "",
-    "headline": "테니스 라켓에서 냄새난다면 꼭 보세요!",
-    "caption": "라켓 손잡이 밀착감이 떨어졌다면 오버그립을 바꿀 시간입니다. 주기적인 교체는 미끄러짐을 방지하고 부상을 예방하는 데 도움을 줍니다. 오늘 바로 나의 라켓 그립 상태를 확인해보세요. 여러분은 보통 몇 번 만에 오버그립을 교체하시나요?\n\n일반적인 테니스 상식을 AI가 정리했어요. 규정은 대회·단체마다 다를 수 있어요.\n\n#테린이 #테니스팁 #오버그립 #테니스에티켓 #테니스초보 #테니스용품 #테니스그램 #tennis #grip",
-    "files": [
-      "posts/2026-12-21/s2/1.jpg",
-      "posts/2026-12-21/s2/2.jpg",
-      "posts/2026-12-21/s2/3.jpg",
-      "posts/2026-12-21/s2/4.jpg",
-      "posts/2026-12-21/s2/5.jpg",
-      "posts/2026-12-21/s2/6.jpg"
-    ]
-  }
+  "pending": null
 }
