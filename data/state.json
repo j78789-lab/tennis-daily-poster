@@ -142,7 +142,7 @@
       "media_id": "18139667320877076",
       "permalink": "https://www.instagram.com/p/DhKaRv8HGj5/",
       "metrics": {
-        "likes": 4,
+        "likes": 5,
         "comments": 0
       }
     },
@@ -159,26 +159,21 @@
       "media_id": "18198122551402973",
       "permalink": "https://www.instagram.com/p/DhMAUWzEsKL/",
       "metrics": {}
+    },
+    {
+      "date": "2026-12-21",
+      "slot": 1,
+      "category": "tips",
+      "posted_at": "2026-12-21T11:38:10+09:00",
+      "format": "carousel",
+      "hook": "질문형",
+      "title": "타이브레이크 규칙과 서브 순서",
+      "source": "테니스 일반 상식",
+      "source_url": "",
+      "media_id": "18059131523815201",
+      "permalink": "https://www.instagram.com/p/DhMbDRoCbEy/",
+      "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-21",
-    "slot": 1,
-    "category": "tips",
-    "format": "carousel",
-    "hook": "질문형",
-    "title": "타이브레이크 규칙과 서브 순서",
-    "source": "테니스 일반 상식",
-    "source_url": "",
-    "headline": "타이브레이크 서브 순서 헷갈리시나요?",
-    "caption": "경기 중에 갑자기 타이브레이크가 오면 서브 순서가 헷갈리기 쉽죠. 첫 포인트만 혼자 넣고 두 개씩 번갈아 넣는다는 것만 기억하세요. 대회나 동호회 규정에 따라 슈퍼 타이브레이크를 쓰기도 하니 미리 확인해보세요. 오늘 배운 순서, 코트에서 헷갈리지 않겠죠? 저장해 두고 필요할 때 꺼내보세요!\n\n일반적인 테니스 상식을 AI가 정리했어요. 규정은 대회·단체마다 다를 수 있어요.\n\n#테린이 #테니스룰 #테니스팁 #테니스초보 #동호인테니스 #테니스규칙 #테니스에티켓 #tennis #타이브레이크",
-    "files": [
-      "posts/2026-12-21/s1/1.jpg",
-      "posts/2026-12-21/s1/2.jpg",
-      "posts/2026-12-21/s1/3.jpg",
-      "posts/2026-12-21/s1/4.jpg",
-      "posts/2026-12-21/s1/5.jpg",
-      "posts/2026-12-21/s1/6.jpg"
-    ]
-  }
+  "pending": null
 }
