@@ -11,7 +11,8 @@
     "https://www.tennisnerd.net/gear/strings/best-strings-for-the-yonex-muse-100/71245",
     "https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo",
     "https://www.tennisnerd.net/gear/racquets/racquet-reviews/solinco-chroma-305-review-the-best-solinco-racquet-yet/71268",
-    "https://www.tennisnerd.net/gear/racquets/nordicdots-model-98s-g2-review/71256"
+    "https://www.tennisnerd.net/gear/racquets/nordicdots-model-98s-g2-review/71256",
+    "https://www.bbc.co.uk/sport/tennis/articles/ckjwwd26806xo"
   ],
   "posts": [
     {
@@ -38,7 +39,7 @@
       "media_id": "18097851590188109",
       "permalink": "https://www.instagram.com/p/Dg8pYd1mAP_/",
       "metrics": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0
       }
     },
@@ -66,7 +67,7 @@
       "media_id": "18131954395998793",
       "permalink": "https://www.instagram.com/p/DhBtS5IEkpb/",
       "metrics": {
-        "likes": 6,
+        "likes": 7,
         "comments": 0
       }
     },
@@ -80,7 +81,7 @@
       "media_id": "18225110926356339",
       "permalink": "https://www.instagram.com/p/DhER-3pAUnP/",
       "metrics": {
-        "likes": 2,
+        "likes": 3,
         "comments": 0
       }
     },
@@ -94,7 +95,7 @@
       "media_id": "18100323800490256",
       "permalink": "https://www.instagram.com/p/DhG2u9Tj1yV/",
       "metrics": {
-        "likes": 3,
+        "likes": 4,
         "comments": 0
       }
     },
@@ -111,7 +112,7 @@
       "media_id": "18137405059828735",
       "permalink": "https://www.instagram.com/p/DhJZ1ZlGqgA/",
       "metrics": {
-        "likes": 1,
+        "likes": 3,
         "comments": 0
       }
     },
@@ -128,7 +129,7 @@
       "media_id": "18035044682690956",
       "permalink": "https://www.instagram.com/p/DhJ916-DJwv/",
       "metrics": {
-        "likes": 2,
+        "likes": 3,
         "comments": 0
       }
     },
@@ -145,7 +146,7 @@
       "media_id": "18139667320877076",
       "permalink": "https://www.instagram.com/p/DhKaRv8HGj5/",
       "metrics": {
-        "likes": 6,
+        "likes": 7,
         "comments": 0
       }
     },
@@ -162,7 +163,7 @@
       "media_id": "18198122551402973",
       "permalink": "https://www.instagram.com/p/DhMAUWzEsKL/",
       "metrics": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0
       }
     },
@@ -179,7 +180,7 @@
       "media_id": "18059131523815201",
       "permalink": "https://www.instagram.com/p/DhMbDRoCbEy/",
       "metrics": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0
       }
     },
@@ -196,7 +197,7 @@
       "media_id": "17934053763183332",
       "permalink": "https://www.instagram.com/p/DhNExItGAB5/",
       "metrics": {
-        "likes": 0,
+        "likes": 2,
         "comments": 0
       }
     },
@@ -212,7 +213,10 @@
       "source_url": "https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo",
       "media_id": "18119483108034381",
       "permalink": "https://www.instagram.com/p/DhOrAcqj_r0/",
-      "metrics": {}
+      "metrics": {
+        "likes": 1,
+        "comments": 0
+      }
     },
     {
       "date": "2026-12-22",
@@ -226,7 +230,10 @@
       "source_url": "https://www.tennisnerd.net/gear/racquets/racquet-reviews/solinco-chroma-305-review-the-best-solinco-racquet-yet/71268",
       "media_id": "18149813479597595",
       "permalink": "https://www.instagram.com/p/DhO8AqcDVUq/",
-      "metrics": {}
+      "metrics": {
+        "likes": 1,
+        "comments": 0
+      }
     },
     {
       "date": "2026-12-22",
@@ -240,27 +247,25 @@
       "source_url": "https://www.tennisnerd.net/gear/racquets/nordicdots-model-98s-g2-review/71256",
       "media_id": "18449759569179097",
       "permalink": "https://www.instagram.com/p/DhPIdxJCWie/",
+      "metrics": {
+        "likes": 1,
+        "comments": 0
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "slot": 0,
+      "category": "tour",
+      "posted_at": "2026-12-23T07:13:49+09:00",
+      "format": "carousel",
+      "hook": "질문형",
+      "title": "Draper enters qualifying for Australian Open",
+      "source": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sport/tennis/articles/ckjwwd26806xo",
+      "media_id": "18118671317181309",
+      "permalink": "https://www.instagram.com/p/DhRGZlLDaJJ/",
       "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-23",
-    "slot": 0,
-    "category": "tour",
-    "format": "carousel",
-    "hook": "질문형",
-    "title": "Draper enters qualifying for Australian Open",
-    "source": "BBC Sport",
-    "source_url": "https://www.bbc.co.uk/sport/tennis/articles/ckjwwd26806xo",
-    "headline": "세계 4위였던 선수가 예선전부터?",
-    "caption": "세계 4위까지 올랐던 선수가 부상 여파로 호주오픈 예선부터 시작하게 되었습니다. 보호 랭킹 규정의 아쉬움 속에서도 다시 코트를 찾을 준비를 하고 있는데요. 메이저 본선을 향한 스타들의 치열한 예선전이 벌써부터 기대를 모으고 있습니다. 여러분은 이번 호주오픈에서 가장 기대되는 선수가 누구인가요?\n\n출처: BBC Sport 기사를 요약·재구성했어요.\n\n#테니스 #호주오픈 #테니스뉴스 #투어이슈 #테니스스타그램 #AustralianOpen #Tennis",
-    "files": [
-      "posts/2026-12-23/s0/1.jpg",
-      "posts/2026-12-23/s0/2.jpg",
-      "posts/2026-12-23/s0/3.jpg",
-      "posts/2026-12-23/s0/4.jpg",
-      "posts/2026-12-23/s0/5.jpg",
-      "posts/2026-12-23/s0/6.jpg"
-    ]
-  }
+  "pending": null
 }
