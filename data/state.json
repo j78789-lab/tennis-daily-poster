@@ -243,5 +243,24 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2026-12-23",
+    "slot": 0,
+    "category": "tour",
+    "format": "carousel",
+    "hook": "질문형",
+    "title": "Draper enters qualifying for Australian Open",
+    "source": "BBC Sport",
+    "source_url": "https://www.bbc.co.uk/sport/tennis/articles/ckjwwd26806xo",
+    "headline": "세계 4위였던 선수가 예선전부터?",
+    "caption": "세계 4위까지 올랐던 선수가 부상 여파로 호주오픈 예선부터 시작하게 되었습니다. 보호 랭킹 규정의 아쉬움 속에서도 다시 코트를 찾을 준비를 하고 있는데요. 메이저 본선을 향한 스타들의 치열한 예선전이 벌써부터 기대를 모으고 있습니다. 여러분은 이번 호주오픈에서 가장 기대되는 선수가 누구인가요?\n\n출처: BBC Sport 기사를 요약·재구성했어요.\n\n#테니스 #호주오픈 #테니스뉴스 #투어이슈 #테니스스타그램 #AustralianOpen #Tennis",
+    "files": [
+      "posts/2026-12-23/s0/1.jpg",
+      "posts/2026-12-23/s0/2.jpg",
+      "posts/2026-12-23/s0/3.jpg",
+      "posts/2026-12-23/s0/4.jpg",
+      "posts/2026-12-23/s0/5.jpg",
+      "posts/2026-12-23/s0/6.jpg"
+    ]
+  }
 }
