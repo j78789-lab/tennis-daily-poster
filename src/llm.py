@@ -225,10 +225,7 @@ def compose_evergreen(cfg: dict, topic: str, fmt: str, hook: str, category: str 
     return content
 
 
-def generate_image(cfg: dict, prompt: str) -> Image.Image | None:
-    """AI 배경 이미지. 실패하면 None (렌더러가 대체 배경을 만든다)."""
-    if MOCK:
-        return None
+def _gemini_image(cfg: dict, prompt: str) -> Image.Image | None:
     body = {
         "contents": [{"parts": [{"text": prompt + IMAGE_GUARD}]}],
         "generationConfig": {
@@ -249,7 +246,48 @@ def generate_image(cfg: dict, prompt: str) -> Image.Image | None:
             if data:
                 return Image.open(io.BytesIO(base64.b64decode(data))).convert("RGB")
     except Exception as e:
-        print(f"[경고] 이미지 생성 실패, 대체 배경 사용: {e}")
+        print(f"[경고] Gemini 이미지 생성 실패: {e}")
+    return None
+
+
+CF_MODEL = "@cf/black-forest-labs/flux-1-schnell"
+
+
+def _cloudflare_image(cfg: dict, prompt: str) -> Image.Image | None:
+    """Cloudflare Workers AI(FLUX.1 schnell) 무료 한도로 만든 이미지. 키가 없으면 건너뛴다."""
+    account, token = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
+    if not (account and token):
+        return None
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{CF_MODEL}"
+    for attempt in range(2):
+        try:
+            r = requests.post(url, headers={"Authorization": f"Bearer {token}"},
+                              json={"prompt": (prompt + IMAGE_GUARD)[:2000], "steps": 6}, timeout=120)
+            if r.status_code == 200:
+                data = (r.json().get("result") or {}).get("image")
+                if data:
+                    return Image.open(io.BytesIO(base64.b64decode(data))).convert("RGB")
+                print("[경고] Cloudflare 응답에 이미지가 없어요.")
+                return None
+            print(f"[경고] Cloudflare 이미지 생성 실패: HTTP {r.status_code} {r.text[:200]}")
+            if r.status_code not in (429, 500, 502, 503, 504):
+                return None
+        except Exception as e:
+            print(f"[경고] Cloudflare 이미지 생성 오류: {type(e).__name__}")
+        time.sleep(5)
+    return None
+
+
+def generate_image(cfg: dict, prompt: str) -> Image.Image | None:
+    """AI 배경 이미지: Gemini → Cloudflare 순으로 시도. 둘 다 안 되면 None (렌더러가 대체 배경을 만든다)."""
+    if MOCK:
+        return None
+    for name, fn in (("Gemini", _gemini_image), ("Cloudflare", _cloudflare_image)):
+        img = fn(cfg, prompt)
+        if img is not None:
+            print(f"[정보] AI 이미지 생성: {name}")
+            return img
+    print("[경고] AI 이미지를 만들지 못해 대체 배경을 써요.")
     return None
 
 

@@ -43,6 +43,7 @@ git push -u origin main
 |---|---|
 | `GEMINI_API_KEY` | Gemini 키 |
 | `IG_ACCESS_TOKEN` | 인스타 액세스 토큰 |
+| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | (선택) 무료 AI 이미지(Cloudflare Workers AI, FLUX schnell). Gemini 이미지가 한도 초과일 때 자동으로 대신 써요. 토큰은 'Workers AI' 권한만 주세요 |
 
 4. **Actions 탭 → daily-instagram-post → Run workflow** 에서 먼저 `dry_run` 을 켜고 실행해 보세요. 이미지는 저장소 `posts/날짜/` 에 올라와요. 괜찮으면 `dry_run` 을 끄고 한 번 더 실행해 실제로 올려 보세요.
 5. 이후엔 **하루 3번** 자동으로 올라가요: 아침 7시 이후 1번(투어 이슈 고정) + 06~20시 사이 불규칙 2번(카테고리 무작위). 워크플로는 30분마다 깨어나 '지금 올릴 차례인가?'만 확인하고, 시각은 `config.json` 의 `schedule` 에서 바꿔요. 오늘·내일 계획은 `python -m src.plan --show [날짜]` 로 볼 수 있어요.
