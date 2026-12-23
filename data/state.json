@@ -297,23 +297,23 @@
     }
   ],
   "pending": {
-    "date": "2026-12-23",
-    "slot": "manual",
-    "category": "tips",
+    "date": "2026-12-24",
+    "slot": 0,
+    "category": "tour",
     "format": "carousel",
     "hook": "담백한 뉴스형",
-    "title": "테니스화 고르는 법: 코트 종류별 차이(하드·클레이·잔디)",
-    "source": "테니스 일반 상식",
-    "source_url": "",
-    "headline": "아무 신발이나 신고 코트에 가시나요?",
-    "caption": "테니스 시작할 때 가장 먼저 챙겨야 할 것은 바로 발에 맞는 테니스화입니다. 코트의 재질마다 미끄러짐과 충격 흡수가 달라서 전용 신발을 신어야 부상을 막을 수 있어요. 하드, 클레이, 잔디 등 주로 가는 코트 특성을 확인하고 골라보세요. 오늘 준비한 팁이 도움 되었다면 저장해 두고 필요할 때 꺼내보세요. 여러분은 주로 어떤 코트에서 테니스를 즐기시나요?\n\n일반적인 테니스 상식을 AI가 정리했어요. 규정은 대회·단체마다 다를 수 있어요 · 이미지는 AI로 생성되었습니다.\n\n#테린이 #테니스화 #테니스팁 #테니스에티켓 #테니스입문 #테니스장비 #tennis #하드코트 #클레이코트",
+    "title": "Former Australia tennis prodigy Akira Santillan handed record seven-year doping ban",
+    "source": "Guardian",
+    "source_url": "https://www.theguardian.com/sport/2026/dec/23/former-australia-tennis-prodigy-akira-santillan-seven-year-doping-ban",
+    "headline": "호주 전 테니스 유망주, 역대 최장 7년 자격정지",
+    "caption": "테니스계에 충격을 준 역대급 도핑 징계 소식입니다. 한때 주목받던 유망주였던 아키라 산틸란이 금지 약물 사용과 증거 조작으로 7년 출전 정지 처분을 받았는데요. 테니스 팬 여러분은 이번 징계 소식을 어떻게 보시나요? 친구에게 이 소식을 공유해 주세요!\n\n출처: Guardian 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#테니스 #테니스뉴스 #투어이슈 #테니스스타그램 #도핑징계 #테니스선수 #해외테니스 #스포츠뉴스",
     "files": [
-      "posts/2026-12-23/m2348/1.jpg",
-      "posts/2026-12-23/m2348/2.jpg",
-      "posts/2026-12-23/m2348/3.jpg",
-      "posts/2026-12-23/m2348/4.jpg",
-      "posts/2026-12-23/m2348/5.jpg",
-      "posts/2026-12-23/m2348/6.jpg"
+      "posts/2026-12-24/s0/1.jpg",
+      "posts/2026-12-24/s0/2.jpg",
+      "posts/2026-12-24/s0/3.jpg",
+      "posts/2026-12-24/s0/4.jpg",
+      "posts/2026-12-24/s0/5.jpg",
+      "posts/2026-12-24/s0/6.jpg"
     ]
   }
 }
