@@ -12,7 +12,8 @@
     "https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo",
     "https://www.tennisnerd.net/gear/racquets/racquet-reviews/solinco-chroma-305-review-the-best-solinco-racquet-yet/71268",
     "https://www.tennisnerd.net/gear/racquets/nordicdots-model-98s-g2-review/71256",
-    "https://www.bbc.co.uk/sport/tennis/articles/ckjwwd26806xo"
+    "https://www.bbc.co.uk/sport/tennis/articles/ckjwwd26806xo",
+    "https://www.tennisnerd.net/ball-machines/tenniix-s-pro-review/70849"
   ],
   "posts": [
     {
@@ -265,26 +266,21 @@
       "media_id": "18118671317181309",
       "permalink": "https://www.instagram.com/p/DhRGZlLDaJJ/",
       "metrics": {}
+    },
+    {
+      "date": "2026-12-23",
+      "slot": 1,
+      "category": "gear",
+      "posted_at": "2026-12-23T13:56:14+09:00",
+      "format": "carousel",
+      "hook": "반전·놀람형",
+      "title": "Tenniix S Pro Review – A Portable Ball Machine That Makes Solo Practice More Fun",
+      "source": "Tennis Nerd",
+      "source_url": "https://www.tennisnerd.net/ball-machines/tenniix-s-pro-review/70849",
+      "media_id": "18088583309575180",
+      "permalink": "https://www.instagram.com/p/DhR0cNKicRH/",
+      "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-23",
-    "slot": 1,
-    "category": "gear",
-    "format": "carousel",
-    "hook": "반전·놀람형",
-    "title": "Tenniix S Pro Review – A Portable Ball Machine That Makes Solo Practice More Fun",
-    "source": "Tennis Nerd",
-    "source_url": "https://www.tennisnerd.net/ball-machines/tenniix-s-pro-review/70849",
-    "headline": "혼자 치는데 게임처럼 재밌다고?",
-    "caption": "혼자 연습하는 게 이렇게 재밌을 줄 몰랐어요! 스마트한 기능으로 점수를 내며 즐길 수 있는 테니스 볼머신입니다. 가벼운 휴대성과 다양한 맞춤 훈련이 장점이지만, 강한 구속을 원한다면 조금 아쉬울 수도 있어요. 여러분은 혼자 연습할 때 어떤 훈련을 가장 자주 하시나요?\n\n출처: Tennis Nerd 기사를 요약·재구성했어요.\n\n#테니스볼머신 #테니스장비 #테니스훈련 #혼자테니스 #테니스레슨 #테니스용품 #테니스입문 #테린이 #테니스라이프 #Tennis",
-    "files": [
-      "posts/2026-12-23/s1/1.jpg",
-      "posts/2026-12-23/s1/2.jpg",
-      "posts/2026-12-23/s1/3.jpg",
-      "posts/2026-12-23/s1/4.jpg",
-      "posts/2026-12-23/s1/5.jpg",
-      "posts/2026-12-23/s1/6.jpg"
-    ]
-  }
+  "pending": null
 }
