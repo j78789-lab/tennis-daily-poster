@@ -255,7 +255,8 @@ CF_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 
 def _cloudflare_image(cfg: dict, prompt: str) -> Image.Image | None:
     """Cloudflare Workers AI(FLUX.1 schnell) 무료 한도로 만든 이미지. 키가 없으면 건너뛴다."""
-    account, token = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
+    account = (os.environ.get("CLOUDFLARE_ACCOUNT_ID") or "").strip().lower()  # 계정 ID는 소문자 16진수 32자리
+    token = (os.environ.get("CLOUDFLARE_API_TOKEN") or "").strip()
     if not (account and token):
         return None
     url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{CF_MODEL}"
