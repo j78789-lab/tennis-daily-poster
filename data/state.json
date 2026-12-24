@@ -15,7 +15,8 @@
     "https://www.bbc.co.uk/sport/tennis/articles/ckjwwd26806xo",
     "https://www.tennisnerd.net/ball-machines/tenniix-s-pro-review/70849",
     "https://www.theguardian.com/sport/2026/dec/23/former-australia-tennis-prodigy-akira-santillan-seven-year-doping-ban",
-    "https://racquetmag.com/all-i-want-for-the-holidays-someone-to-rally-with/"
+    "https://racquetmag.com/all-i-want-for-the-holidays-someone-to-rally-with/",
+    "https://www.bbc.co.uk/sport/tennis/articles/c3j44dgpv5p2o"
   ],
   "posts": [
     {
@@ -302,7 +303,7 @@
       "media_id": "18503179858105509",
       "permalink": "https://www.instagram.com/p/DhSDEVJDezj/",
       "metrics": {
-        "likes": 1,
+        "likes": 2,
         "comments": 0
       }
     },
@@ -318,7 +319,10 @@
       "source_url": "https://www.theguardian.com/sport/2026/dec/23/former-australia-tennis-prodigy-akira-santillan-seven-year-doping-ban",
       "media_id": "18132052568515858",
       "permalink": "https://www.instagram.com/p/DhTrkvTjR3D/",
-      "metrics": {}
+      "metrics": {
+        "likes": 6,
+        "comments": 0
+      }
     },
     {
       "date": "2026-12-24",
@@ -332,7 +336,10 @@
       "source_url": "https://racquetmag.com/all-i-want-for-the-holidays-someone-to-rally-with/",
       "media_id": "18130388921292951",
       "permalink": "https://www.instagram.com/p/DhT-ZxQGndt/",
-      "metrics": {}
+      "metrics": {
+        "likes": 0,
+        "comments": 0
+      }
     },
     {
       "date": "2026-12-24",
@@ -346,27 +353,25 @@
       "source_url": "",
       "media_id": "18232285201338159",
       "permalink": "https://www.instagram.com/p/DhUn-YzCft4/",
+      "metrics": {
+        "likes": 1,
+        "comments": 0
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "slot": 0,
+      "category": "tour",
+      "posted_at": "2026-12-25T07:14:38+09:00",
+      "format": "carousel",
+      "hook": "담백한 뉴스형",
+      "title": "Santillan given record ban for doping offences",
+      "source": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sport/tennis/articles/c3j44dgpv5p2o",
+      "media_id": "18121810322029529",
+      "permalink": "https://www.instagram.com/p/DhWQEkSjYb5/",
       "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-25",
-    "slot": 0,
-    "category": "tour",
-    "format": "carousel",
-    "hook": "담백한 뉴스형",
-    "title": "Santillan given record ban for doping offences",
-    "source": "BBC Sport",
-    "source_url": "https://www.bbc.co.uk/sport/tennis/articles/c3j44dgpv5p2o",
-    "headline": "아키라 산틸란, 테니스계 최장 7년 자격 정지",
-    "caption": "테니스계에 전해진 무거운 소식입니다. 아키라 산틸란 선수가 도핑 및 조사 과정 조작으로 테니스 역사상 최장 기간인 7년 자격 정지 징계를 받았습니다. 투어의 공정성을 지키기 위한 엄격한 조치가 이어지고 있는 가운데, 이번 사건이 테니스계에 어떤 경각심을 줄지 생각을 나눠주세요. 관련 소식이 궁금한 친구에게 이 게시물을 공유해 주세요!\n\n출처: BBC Sport 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#테니스 #테니스뉴스 #테니스이슈 #도핑징계 #ITIA #테니스스타그램 #테니스팬",
-    "files": [
-      "posts/2026-12-25/s0/1.jpg",
-      "posts/2026-12-25/s0/2.jpg",
-      "posts/2026-12-25/s0/3.jpg",
-      "posts/2026-12-25/s0/4.jpg",
-      "posts/2026-12-25/s0/5.jpg",
-      "posts/2026-12-25/s0/6.jpg"
-    ]
-  }
+  "pending": null
 }
