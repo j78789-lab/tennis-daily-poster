@@ -386,26 +386,21 @@
       "media_id": "18125504240060023",
       "permalink": "https://www.instagram.com/p/DhXFCNNjQc2/",
       "metrics": {}
+    },
+    {
+      "date": "2026-12-25",
+      "slot": 2,
+      "category": "tips",
+      "posted_at": "2026-12-25T17:16:55+09:00",
+      "format": "carousel",
+      "hook": "반전·놀람형",
+      "title": "공 줍기와 볼 관리 에티켓",
+      "source": "테니스 일반 상식",
+      "source_url": "",
+      "media_id": "18141505198647594",
+      "permalink": "https://www.instagram.com/p/DhXVAM3jTk1/",
+      "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-25",
-    "slot": 2,
-    "category": "tips",
-    "format": "carousel",
-    "hook": "반전·놀람형",
-    "title": "공 줍기와 볼 관리 에티켓",
-    "source": "테니스 일반 상식",
-    "source_url": "",
-    "headline": "아직도 코트에서 공 대충 차서 넘기시나요?",
-    "caption": "테니스 코트에서 누구나 지켜야 할 기본 에티켓, 알고 계셨나요? 작은 배려 하나가 실력만큼이나 멋진 동호인으로 만들어 준답니다. 오늘부터 코트 매너 왕에 도전해 보세요! 여러분만의 코트 매너 꿀팁이 있다면 댓글로 공유해 주세요.\n\n일반적인 테니스 상식을 AI가 정리했어요. 규정은 대회·단체마다 다를 수 있어요 · 이미지는 AI로 생성되었습니다.\n\n#테린이 #테니스에티켓 #테니스룰 #테니스팁 #테니스라이프 #테니스초보 #tennis #테니스동호인",
-    "files": [
-      "posts/2026-12-25/s2/1.jpg",
-      "posts/2026-12-25/s2/2.jpg",
-      "posts/2026-12-25/s2/3.jpg",
-      "posts/2026-12-25/s2/4.jpg",
-      "posts/2026-12-25/s2/5.jpg",
-      "posts/2026-12-25/s2/6.jpg"
-    ]
-  }
+  "pending": null
 }
