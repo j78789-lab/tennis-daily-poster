@@ -402,5 +402,24 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2026-12-26",
+    "slot": 0,
+    "category": "tour",
+    "format": "carousel",
+    "hook": "담백한 뉴스형",
+    "title": "Jack Draper to miss Australian Open as he continues recovery from arm injury",
+    "source": "Guardian",
+    "source_url": "https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury",
+    "headline": "잭 드레이퍼, 호주오픈 불참 선언",
+    "caption": "팔 부상 여파로 겪는 공백을 깨고 건강하게 돌아오려는 잭 드레이퍼의 선택입니다. 무리한 그랜드슬램 복귀 대신 유럽 무대에서 차근차근 몸을 만들기로 했는데요. 팬들의 응원 속에 다시 코트 위로 돌아올 그의 2027년 시즌을 기대해 봅니다. 여러분은 선수의 부상 복귀 시점에서 가장 중요한 점이 무엇이라고 생각하시나요?\n\n출처: Guardian 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#테니스 #잭드레이퍼 #테니스뉴스 #ATP투어 #호주오픈 #테니스스타그램",
+    "files": [
+      "posts/2026-12-26/s0/1.jpg",
+      "posts/2026-12-26/s0/2.jpg",
+      "posts/2026-12-26/s0/3.jpg",
+      "posts/2026-12-26/s0/4.jpg",
+      "posts/2026-12-26/s0/5.jpg",
+      "posts/2026-12-26/s0/6.jpg"
+    ]
+  }
 }
