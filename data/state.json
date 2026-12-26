@@ -19,7 +19,8 @@
     "https://www.bbc.co.uk/sport/tennis/articles/c3j44dgpv5p2o",
     "https://www.tennisnerd.net/gear/racquets/best-tennis-racquets-of-2026-the-tennisnerd-awards/71298",
     "https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury",
-    "https://www.tennisnerd.net/gear/strings/best-strings-for-wilson-defyer-100-2026-top-5-picks/71317"
+    "https://www.tennisnerd.net/gear/strings/best-strings-for-wilson-defyer-100-2026-top-5-picks/71317",
+    "https://www.bbc.co.uk/sport/tennis/articles/cqj66kwld70do"
   ],
   "posts": [
     {
@@ -391,7 +392,7 @@
       "media_id": "18125504240060023",
       "permalink": "https://www.instagram.com/p/DhXFCNNjQc2/",
       "metrics": {
-        "likes": 2,
+        "likes": 3,
         "comments": 0
       }
     },
@@ -439,26 +440,21 @@
       "media_id": "17901025905616532",
       "permalink": "https://www.instagram.com/p/DhZbRSrGjdr/",
       "metrics": {}
+    },
+    {
+      "date": "2026-12-26",
+      "slot": 2,
+      "category": "tour",
+      "posted_at": "2026-12-26T16:57:28+09:00",
+      "format": "carousel",
+      "hook": "반전·놀람형",
+      "title": "Draper will not make injury comeback in Australia",
+      "source": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sport/tennis/articles/cqj66kwld70do",
+      "media_id": "18118799561145586",
+      "permalink": "https://www.instagram.com/p/DhZ3ks4jbHy/",
+      "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-26",
-    "slot": 2,
-    "category": "tour",
-    "format": "carousel",
-    "hook": "반전·놀람형",
-    "title": "Draper will not make injury comeback in Australia",
-    "source": "BBC Sport",
-    "source_url": "https://www.bbc.co.uk/sport/tennis/articles/cqj66kwld70do",
-    "headline": "복귀한다던 잭 드레이퍼, 호주 안 가는 진짜 이유",
-    "caption": "호주오픈 출전 명단에 이름을 올렸던 잭 드레이퍼가 결국 1월 호주 일정을 건너뛰기로 결정했어요. 부상 재발은 아니지만 긴 시즌을 완주하기 위해 1월 중후반 유럽 대회를 복귀 무대로 잡았다고 합니다. 무리한 복귀 대신 천천히 몸을 만들겠다는 그의 선택, 여러분은 어떻게 보시나요?\n\n출처: BBC Sport 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#테니스 #잭드레이퍼 #테니스뉴스 #ATP투어 #테니스선수 #해외테니스 #테니스소식 #테니스스타그램",
-    "files": [
-      "posts/2026-12-26/s2/1.jpg",
-      "posts/2026-12-26/s2/2.jpg",
-      "posts/2026-12-26/s2/3.jpg",
-      "posts/2026-12-26/s2/4.jpg",
-      "posts/2026-12-26/s2/5.jpg",
-      "posts/2026-12-26/s2/6.jpg"
-    ]
-  }
+  "pending": null
 }
