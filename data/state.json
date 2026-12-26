@@ -456,5 +456,23 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2026-12-27",
+    "slot": 0,
+    "category": "tour",
+    "format": "carousel",
+    "hook": "질문형",
+    "title": "The 2026 sports time capsule: 20 stories we want to remember",
+    "source": "Guardian",
+    "source_url": "https://www.theguardian.com/sport/2026/dec/24/the-2026-sports-time-capsule-20-stories-we-want-to-remember",
+    "headline": "윔블던 뒤흔든 대단한 반란의 주인공은?",
+    "caption": "윔블던 무대에서 와일드카드로 준결승까지 오른 아서 페리의 이야기입니다! 영화 '대부'를 보며 영감을 얻었다는 독특한 비하인드가 테니스 팬들의 이목을 사로잡았는데요. 여러분은 경기 전 긴장을 풀기 위해 어떤 특별한 루틴을 즐기시나요? 댓글로 알려주세요!\n\n출처: Guardian 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#테니스 #윔블던 #테니스뉴스 #테니스스타그램 #테니스선수 #테니스투어 #테니스이야기 #테린이 #테니스팬",
+    "files": [
+      "posts/2026-12-27/s0/1.jpg",
+      "posts/2026-12-27/s0/2.jpg",
+      "posts/2026-12-27/s0/3.jpg",
+      "posts/2026-12-27/s0/4.jpg",
+      "posts/2026-12-27/s0/5.jpg"
+    ]
+  }
 }
