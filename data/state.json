@@ -509,5 +509,23 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2026-12-28",
+    "slot": 0,
+    "category": "tour",
+    "format": "carousel",
+    "hook": "숫자·기록 강조형",
+    "title": "From sandpapergate to the Sydney Swans saga: 2026 was the year of the sporting scandal | Jonathan Horn",
+    "source": "Guardian",
+    "source_url": "https://www.theguardian.com/sport/2026/dec/28/from-sandpapergate-to-sydney-swans-saga-year-of-australia-sporting-scandal-ntwnfb",
+    "headline": "닉 키리오스의 파만만했던 2026년",
+    "caption": "테니스계의 악동 닉 키리오스의 2026년은 다양한 사건과 논란으로 가득했어요. 약물 검사 여파부터 SNS 설전과 예기치 못한 해프닝까지 다사다난했던 한 해를 보냈습니다. 여러분은 키리오스의 복귀에 대해 어떻게 생각하시나요?\n\n출처: Guardian 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#테니스 #닉키리오스 #테니스뉴스 #테니스스타그램 #ATP #테니스소식",
+    "files": [
+      "posts/2026-12-28/s0/1.jpg",
+      "posts/2026-12-28/s0/2.jpg",
+      "posts/2026-12-28/s0/3.jpg",
+      "posts/2026-12-28/s0/4.jpg",
+      "posts/2026-12-28/s0/5.jpg"
+    ]
+  }
 }
