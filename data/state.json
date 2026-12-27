@@ -494,5 +494,23 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2026-12-27",
+    "slot": 2,
+    "category": "tour",
+    "format": "carousel",
+    "hook": "담백한 뉴스형",
+    "title": "The best Australian sporting moments in 2026 – in pictures",
+    "source": "Guardian",
+    "source_url": "https://www.theguardian.com/sport/gallery/2026/dec/27/australian-sport-highlights-best-moments-2026-pictures",
+    "headline": "엘레나 리바키나, 2026 호주오픈 정상",
+    "caption": "2026년 호주 스포츠계의 빛나는 순간들이 공개되었습니다. 그중 단연 화제는 단식 정상에 오른 엘레나 리바키나의 우승 소식인데요. 치열한 접전 끝에 트로피를 들어 올린 감격적인 순간이 시선을 사로잡습니다. 올 시즌 리바키나의 활약상에 대해 어떻게 보셨나요? 댓글로 의견을 나눠주세요.\n\n출처: Guardian 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#테니스 #엘레나리바키나 #호주오픈 #테니스뉴스 #테니스스타그램 #테니스팬 #스포츠뉴스 #Tennis #WTA",
+    "files": [
+      "posts/2026-12-27/s2/1.jpg",
+      "posts/2026-12-27/s2/2.jpg",
+      "posts/2026-12-27/s2/3.jpg",
+      "posts/2026-12-27/s2/4.jpg",
+      "posts/2026-12-27/s2/5.jpg"
+    ]
+  }
 }
