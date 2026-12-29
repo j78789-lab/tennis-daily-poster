@@ -24,7 +24,8 @@
     "https://www.theguardian.com/sport/2026/dec/24/the-2026-sports-time-capsule-20-stories-we-want-to-remember",
     "https://www.theguardian.com/sport/gallery/2026/dec/27/australian-sport-highlights-best-moments-2026-pictures",
     "https://www.theguardian.com/sport/2026/dec/28/from-sandpapergate-to-sydney-swans-saga-year-of-australia-sporting-scandal-ntwnfb",
-    "https://www.tennisnerd.net/gear/racquets/pro-player-racquets/pro-racquet-news-testing-season-on-the-pro-tour/71404"
+    "https://www.tennisnerd.net/gear/racquets/pro-player-racquets/pro-racquet-news-testing-season-on-the-pro-tour/71404",
+    "https://www.theguardian.com/artanddesign/2026/dec/29/tom-jenkinss-best-sport-photographs-of-2026"
   ],
   "posts": [
     {
@@ -582,7 +583,10 @@
       "source_url": "",
       "media_id": "18122633000038010",
       "permalink": "https://www.instagram.com/p/DhgmgMBJdmN/",
-      "metrics": {}
+      "metrics": {
+        "likes": 2,
+        "comments": 0
+      }
     },
     {
       "date": "2026-12-29",
@@ -596,7 +600,10 @@
       "source_url": "",
       "media_id": "18358474540252313",
       "permalink": "https://www.instagram.com/p/Dhg79-ODenU/",
-      "metrics": {}
+      "metrics": {
+        "likes": 1,
+        "comments": 0
+      }
     },
     {
       "date": "2026-12-29",
@@ -610,27 +617,25 @@
       "source_url": "https://www.tennisnerd.net/gear/racquets/pro-player-racquets/pro-racquet-news-testing-season-on-the-pro-tour/71404",
       "media_id": "17982359480935672",
       "permalink": "https://www.instagram.com/p/DhhLW-KDVCG/",
+      "metrics": {
+        "likes": 1,
+        "comments": 0
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "slot": 0,
+      "category": "tour",
+      "posted_at": "2026-12-30T07:35:08+09:00",
+      "format": "carousel",
+      "hook": "담백한 뉴스형",
+      "title": "Tom Jenkins’s best sport photographs of 2026",
+      "source": "Guardian",
+      "source_url": "https://www.theguardian.com/artanddesign/2026/dec/29/tom-jenkinss-best-sport-photographs-of-2026",
+      "media_id": "17974743017965219",
+      "permalink": "https://www.instagram.com/p/DhjKZb8D-h2/",
       "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-30",
-    "slot": 0,
-    "category": "tour",
-    "format": "carousel",
-    "hook": "담백한 뉴스형",
-    "title": "Tom Jenkins’s best sport photographs of 2026",
-    "source": "Guardian",
-    "source_url": "https://www.theguardian.com/artanddesign/2026/dec/29/tom-jenkinss-best-sport-photographs-of-2026",
-    "headline": "가디언지의 2026년 스포츠 사진 모음",
-    "caption": "영국 가디언지가 공개한 올해의 스포츠 사진 속 생생한 현장 이야기입니다. 축구부터 동계 종목까지 다양한 순간들이 감탄을 자아내네요. 가장 인상 깊은 스포츠 순간은 무엇인가요?\n\n출처: Guardian 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#스포츠사진 #가디언 #올림픽 #컬링 #축구 #스포츠비하인드 #사진예술",
-    "files": [
-      "posts/2026-12-30/s0/1.jpg",
-      "posts/2026-12-30/s0/2.jpg",
-      "posts/2026-12-30/s0/3.jpg",
-      "posts/2026-12-30/s0/4.jpg",
-      "posts/2026-12-30/s0/5.jpg",
-      "posts/2026-12-30/s0/6.jpg"
-    ]
-  }
+  "pending": null
 }
