@@ -613,5 +613,24 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2026-12-30",
+    "slot": 0,
+    "category": "tour",
+    "format": "carousel",
+    "hook": "담백한 뉴스형",
+    "title": "Tom Jenkins’s best sport photographs of 2026",
+    "source": "Guardian",
+    "source_url": "https://www.theguardian.com/artanddesign/2026/dec/29/tom-jenkinss-best-sport-photographs-of-2026",
+    "headline": "가디언지의 2026년 스포츠 사진 모음",
+    "caption": "영국 가디언지가 공개한 올해의 스포츠 사진 속 생생한 현장 이야기입니다. 축구부터 동계 종목까지 다양한 순간들이 감탄을 자아내네요. 가장 인상 깊은 스포츠 순간은 무엇인가요?\n\n출처: Guardian 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#스포츠사진 #가디언 #올림픽 #컬링 #축구 #스포츠비하인드 #사진예술",
+    "files": [
+      "posts/2026-12-30/s0/1.jpg",
+      "posts/2026-12-30/s0/2.jpg",
+      "posts/2026-12-30/s0/3.jpg",
+      "posts/2026-12-30/s0/4.jpg",
+      "posts/2026-12-30/s0/5.jpg",
+      "posts/2026-12-30/s0/6.jpg"
+    ]
+  }
 }
