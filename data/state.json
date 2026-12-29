@@ -598,5 +598,24 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2026-12-29",
+    "slot": 2,
+    "category": "gear",
+    "format": "carousel",
+    "hook": "질문형",
+    "title": "Pro Racquet News: Testing season on the pro tour",
+    "source": "Tennis Nerd",
+    "source_url": "https://www.tennisnerd.net/gear/racquets/pro-player-racquets/pro-racquet-news-testing-season-on-the-pro-tour/71404",
+    "headline": "프로 선수들은 요즘 무슨 라켓을 쓸까요?",
+    "caption": "시즌 오프를 맞아 프로 선수들이 어떤 장비를 테스트하고 있는지 살펴봤어요. 라켓이나 도색을 바꿔보는 선수들의 모습은 테니스 팬들에게 또 하나의 재미랍니다. 테스트가 실제 경기 투입으로 이어질지 지켜보는 것도 흥미롭겠죠. 여러분은 평소 어떤 브랜드와 라켓에 가장 관심이 가시나요?\n\n출처: Tennis Nerd 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#테니스라켓 #테니스장비 #테니스선수 #테니스뉴스 #오프시즌 #테니스라이프 #테니스동호인 #테니스 #TennisRacket #ProTennis",
+    "files": [
+      "posts/2026-12-29/s2/1.jpg",
+      "posts/2026-12-29/s2/2.jpg",
+      "posts/2026-12-29/s2/3.jpg",
+      "posts/2026-12-29/s2/4.jpg",
+      "posts/2026-12-29/s2/5.jpg",
+      "posts/2026-12-29/s2/6.jpg"
+    ]
+  }
 }
