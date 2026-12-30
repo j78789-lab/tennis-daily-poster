@@ -666,5 +666,23 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2026-12-31",
+    "slot": 0,
+    "category": "tour",
+    "format": "carousel",
+    "hook": "질문형",
+    "title": "Returning Raducanu 'confident' but expects 'hiccups'",
+    "source": "BBC Sport",
+    "source_url": "https://www.bbc.co.uk/sport/tennis/articles/c98rrkzyvv3do",
+    "headline": "엠마 라두카누, 7개월 만의 복귀전?",
+    "caption": "7개월의 공백을 깨고 투어 무대에 돌아오는 엠마 라두카누 소식입니다. 부상을 서두르지 않고 차근차근 준비해 온 만큼 앞으로의 활약이 기대되는데요. 라두카누의 이번 시즌 복귀전, 어떻게 지켜보고 계시나요?\n\n출처: BBC Sport 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#테니스 #테니스뉴스 #엠마라두카누 #유나이티드컵 #테니스스타그램 #프로테니스 #테니스팬",
+    "files": [
+      "posts/2026-12-31/s0/1.jpg",
+      "posts/2026-12-31/s0/2.jpg",
+      "posts/2026-12-31/s0/3.jpg",
+      "posts/2026-12-31/s0/4.jpg",
+      "posts/2026-12-31/s0/5.jpg"
+    ]
+  }
 }
