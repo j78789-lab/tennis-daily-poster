@@ -417,7 +417,7 @@
       "media_id": "18141505198647594",
       "permalink": "https://www.instagram.com/p/DhXVAM3jTk1/",
       "metrics": {
-        "likes": 1,
+        "likes": 2,
         "comments": 0
       }
     },
@@ -703,26 +703,21 @@
       "media_id": "18407850448203674",
       "permalink": "https://www.instagram.com/p/DhmTykmD1AY/",
       "metrics": {}
+    },
+    {
+      "date": "2026-12-31",
+      "slot": 2,
+      "category": "worry",
+      "posted_at": "2026-12-31T19:24:58+09:00",
+      "format": "carousel",
+      "hook": "숫자·기록 강조형",
+      "title": "레슨비가 부담될 때 비용 아끼며 실력 늘리는 방법",
+      "source": "테니스 일반 상식",
+      "source_url": "",
+      "media_id": "18097217228215365",
+      "permalink": "https://www.instagram.com/p/DhnAbIQDYEn/",
+      "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2026-12-31",
-    "slot": 2,
-    "category": "worry",
-    "format": "carousel",
-    "hook": "숫자·기록 강조형",
-    "title": "레슨비가 부담될 때 비용 아끼며 실력 늘리는 방법",
-    "source": "테니스 일반 상식",
-    "source_url": "",
-    "headline": "월 30만 원 레슨비가 부담될 때",
-    "caption": "치솟는 레슨비 때문에 테니스 포기하려 했다면 이 방법을 먼저 시도해 보세요. 비용을 아끼면서도 실력을 차근차근 키울 수 있는 현실적인 팁을 정리했습니다. 오늘 내용이 도움 되었다면 주변 친구에게 공유해 보세요.\n\n일반적인 테니스 상식을 AI가 정리했어요. 규정은 대회·단체마다 다를 수 있어요 · 이미지는 AI로 생성되었습니다.\n\n#테린이 #테니스입문 #테니스초보 #테니스고민 #테니스비용 #테니스레슨 #테니스스윙 #테니스동호회 #tennis #테니스라이프",
-    "files": [
-      "posts/2026-12-31/s2/1.jpg",
-      "posts/2026-12-31/s2/2.jpg",
-      "posts/2026-12-31/s2/3.jpg",
-      "posts/2026-12-31/s2/4.jpg",
-      "posts/2026-12-31/s2/5.jpg",
-      "posts/2026-12-31/s2/6.jpg"
-    ]
-  }
+  "pending": null
 }
