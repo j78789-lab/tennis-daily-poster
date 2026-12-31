@@ -39,6 +39,28 @@ def choose_format(cfg: dict, posts: list[dict], forced: str | None = None) -> st
     return max(by, key=lambda f: sum(by[f]) / len(by[f]))
 
 
+def choose_webtoon(cfg: dict, posts: list[dict], category: str, forced: str | None = None) -> bool:
+    """이 게시물을 웹툰(인스타툰)으로 만들지. 기사 없는 고민 해결·팁·룩 카테고리에서만, 텍스트 카드와 A/B 비교한다.
+    처음 min_trials번은 share 확률로 웹툰을 시도하고, 그 뒤엔 반응이 더 좋은 쪽(75%) + 탐색(25%)."""
+    if forced:
+        return forced == "webtoon"
+    w = cfg["experiment"].get("webtoon")
+    if not w or category not in w["categories"]:
+        return False
+    elig = [p for p in posts if p.get("category") in w["categories"]]
+    n_w = sum(1 for p in elig if p.get("format") == "webtoon")
+    if n_w < w.get("min_trials", 6):
+        return random.random() < w.get("share", 0.5)
+    by = {"webtoon": [], "carousel": []}
+    for p in elig:
+        sc = score(p.get("metrics", {}))
+        if sc is not None and p.get("format") in by:
+            by[p["format"]].append(sc)
+    if random.random() < cfg["experiment"]["explore_rate"] or not by["webtoon"] or not by["carousel"]:
+        return random.random() < 0.5
+    return sum(by["webtoon"]) / len(by["webtoon"]) >= sum(by["carousel"]) / len(by["carousel"])
+
+
 def choose_hook(cfg: dict, posts: list[dict]) -> str:
     return _least_used(cfg["experiment"]["hook_styles"], [p.get("hook", "") for p in posts])
 

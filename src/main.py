@@ -11,7 +11,7 @@ import datetime as dt
 import os
 import shutil
 
-from . import experiment, llm, render, sources, state as st
+from . import experiment, llm, render, sources, state as st, webtoon
 
 
 def load_dotenv() -> None:
@@ -57,11 +57,26 @@ def cmd_generate(cfg: dict, args) -> None:
     category, article = _choose_source(cfg, state, order)
     cc = cfg["categories"][category]
 
-    fmt = experiment.choose_format(cfg, state["posts"], args.format)
+    webtoon_story = None
+    if article is None and experiment.choose_webtoon(cfg, state["posts"], category, args.format):
+        topic = experiment.pick_topic(cfg, state["posts"], category)
+        print(f"웹툰(인스타툰) 형식 시도 · 주제: {topic}")
+        try:
+            webtoon_story = llm.compose_storybrand(cfg, topic, category)
+        except Exception as e:  # 스토리 작성이 실패하면 기존 텍스트 카드로 넘어간다
+            print(f"[경고] 웹툰 스토리 작성 실패, 텍스트 카드로 대체: {e}")
+    fmt = "webtoon" if webtoon_story else experiment.choose_format(cfg, state["posts"], None if args.format == "webtoon" else args.format)
     hook = experiment.choose_hook(cfg, state["posts"])
     print(f"슬롯={slot}  카테고리={cc['label']}  형식={fmt}  헤드라인 스타일={hook}")
 
-    if article:
+    if webtoon_story:
+        content = webtoon_story
+        content["headline"] = webtoon_story["headline"].replace("\n", " ")
+        src = "테니스 일반 상식"
+        footer_core = "일반적인 테니스 상식을 AI가 정리해 만화로 그렸어요. 규정은 대회·단체마다 다를 수 있어요"
+        outro_note = None
+        title, link = topic, ""
+    elif article:
         print(f"선택한 기사: [{article['source']}] {article['title']}")
         text = sources.fetch_article_text(article["link"], article["summary"]) or article["summary"]
         content = llm.compose(cfg, article, text, fmt, hook, category)
@@ -78,14 +93,19 @@ def cmd_generate(cfg: dict, args) -> None:
         outro_note = "일반 상식을 정리한 내용이에요. 규정은 달라질 수 있어요"
         title, link = topic, ""
 
-    bg = llm.generate_image(cfg, content["image_prompt"])
-    ai_used = bg is not None
-    if not ai_used:
-        variant = int(slot) if slot.isdigit() else 3
-        bg = render.fallback_background(cfg["accent_color"], today, variant)
-        render.AI_NOTE = render.AI_NOTE_LONG = ""
+    if webtoon_story:  # 그림은 코드로 직접 그리므로 AI 이미지 생성이 필요 없다
+        bg, ai_used = None, False
+    else:
+        bg = llm.generate_image(cfg, content["image_prompt"])
+        ai_used = bg is not None
+        if not ai_used:
+            variant = int(slot) if slot.isdigit() else 3
+            bg = render.fallback_background(cfg["accent_color"], today, variant)
+            render.AI_NOTE = render.AI_NOTE_LONG = ""
 
-    if fmt == "carousel":
+    if fmt == "webtoon":
+        imgs = webtoon.render_storybrand(cfg, webtoon_story)
+    elif fmt == "carousel":
         slides = content["slides"][: cfg["carousel"]["max_slides"] - 2]
         total = len(slides) + 2
         imgs = [render.render_cover(cfg, bg, content["headline"], src, total, cc["tag"])]
@@ -140,7 +160,7 @@ def cmd_publish(cfg: dict, args) -> None:
     for u in urls:
         ig.wait_for_url(u)
 
-    if p["format"] == "carousel":
+    if p["format"] in ("carousel", "webtoon"):
         media_id = client.publish_carousel(urls, p["caption"])
     else:
         media_id = client.publish_single(urls[0], p["caption"])
@@ -212,7 +232,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("generate")
-    g.add_argument("--format", choices=["single", "carousel"])
+    g.add_argument("--format", choices=["single", "carousel", "webtoon"])
     g.add_argument("--category", choices=["auto", "tour", "gear", "tips", "local", "worry", "look"], default="auto")
     g.add_argument("--slot", help="계획된 슬롯 번호(0=아침). 비우면 수동 게시")
     g.add_argument("--force", action="store_true", help="(예전 옵션, 이제 무시돼요)")

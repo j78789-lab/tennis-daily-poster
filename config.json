@@ -215,6 +215,11 @@
     "formats": [
       "carousel"
     ],
+    "webtoon": {
+      "categories": ["worry", "tips", "look"],
+      "min_trials": 6,
+      "share": 0.5
+    },
     "hook_styles": [
       "질문형",
       "숫자·기록 강조형",
