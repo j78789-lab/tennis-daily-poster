@@ -28,7 +28,8 @@
     "https://www.theguardian.com/artanddesign/2026/dec/29/tom-jenkinss-best-sport-photographs-of-2026",
     "https://www.tennisnerd.net/gear/shoes/babolat-propulse-fury-4/71448",
     "https://www.bbc.co.uk/sport/tennis/articles/c98rrkzyvv3do",
-    "https://www.tennisnerd.net/gear/racquets/first-look-at-the-new-head-gravity-2027/71457"
+    "https://www.tennisnerd.net/gear/racquets/first-look-at-the-new-head-gravity-2027/71457",
+    "https://www.bbc.co.uk/sport/tennis/articles/cqevvdxd3719o"
   ],
   "posts": [
     {
@@ -688,7 +689,10 @@
       "source_url": "https://www.bbc.co.uk/sport/tennis/articles/c98rrkzyvv3do",
       "media_id": "18023560166991869",
       "permalink": "https://www.instagram.com/p/DhlvxeCjzRr/",
-      "metrics": {}
+      "metrics": {
+        "likes": 0,
+        "comments": 0
+      }
     },
     {
       "date": "2026-12-31",
@@ -702,7 +706,10 @@
       "source_url": "https://www.tennisnerd.net/gear/racquets/first-look-at-the-new-head-gravity-2027/71457",
       "media_id": "18407850448203674",
       "permalink": "https://www.instagram.com/p/DhmTykmD1AY/",
-      "metrics": {}
+      "metrics": {
+        "likes": 2,
+        "comments": 0
+      }
     },
     {
       "date": "2026-12-31",
@@ -716,27 +723,25 @@
       "source_url": "",
       "media_id": "18097217228215365",
       "permalink": "https://www.instagram.com/p/DhnAbIQDYEn/",
+      "metrics": {
+        "likes": 2,
+        "comments": 0
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "slot": 0,
+      "category": "tour",
+      "posted_at": "2027-01-01T07:13:39+09:00",
+      "format": "carousel",
+      "hook": "질문형",
+      "title": "Musetti beats Djokovic for £5.7m Six Kings win",
+      "source": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sport/tennis/articles/cqevvdxd3719o",
+      "media_id": "18071821445510243",
+      "permalink": "https://www.instagram.com/p/DhoRhfUGgPr/",
       "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2027-01-01",
-    "slot": 0,
-    "category": "tour",
-    "format": "carousel",
-    "hook": "질문형",
-    "title": "Musetti beats Djokovic for £5.7m Six Kings win",
-    "source": "BBC Sport",
-    "source_url": "https://www.bbc.co.uk/sport/tennis/articles/cqevvdxd3719o",
-    "headline": "로렌초 무세티, 조코비치 꺾고 우승한 사연은?",
-    "caption": "대체 선수로 출전해 깜짝 우승을 차지한 무세티의 이야기입니다. 조코비치와의 치열한 접전 끝에 거둔 멋진 승리인데요. 사우디에서 열린 이벤트 대회 비하인드를 확인해 보세요. 같이 테니스 치는 친구에게 공유해 보세요.\n\n출처: BBC Sport 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#테니스 #로렌초무세티 #노박조코비치 #테니스이슈 #테니스뉴스 #테니스스타그램 #해외테니스 #테니스소식 #테린이 #테니스팬",
-    "files": [
-      "posts/2027-01-01/s0/1.jpg",
-      "posts/2027-01-01/s0/2.jpg",
-      "posts/2027-01-01/s0/3.jpg",
-      "posts/2027-01-01/s0/4.jpg",
-      "posts/2027-01-01/s0/5.jpg",
-      "posts/2027-01-01/s0/6.jpg"
-    ]
-  }
+  "pending": null
 }
