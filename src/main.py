@@ -172,6 +172,11 @@ def cmd_insights(cfg: dict, args) -> None:
             if 1 <= age <= 8:  # 반응이 안정될 때까지 며칠간 계속 갱신
                 p["metrics"] = client.metrics(p["media_id"]) or p.get("metrics", {})
         st.save(state)
+        import pathlib
+
+        errs = sorted(set(ig.METRIC_ERRORS))
+        pathlib.Path("data/insights_last.txt").write_text(
+            (f"{dt.datetime.now(st.KST):%F %H:%M} KST\n" + ("\n".join(errs) if errs else "지표 수집 오류 없음")) + "\n", encoding="utf-8")
     print(experiment.report(state["posts"]))
 
 

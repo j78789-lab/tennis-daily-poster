@@ -12,6 +12,9 @@ HOST = os.environ.get("IG_GRAPH_HOST", "https://graph.facebook.com")
 BASE = f"{HOST}/{VERSION}"
 
 
+METRIC_ERRORS: list[str] = []  # 지표 수집 실패 이유(워크플로 로그를 안 봐도 data/insights_last.txt 로 확인)
+
+
 class IGError(RuntimeError):
     pass
 
@@ -89,7 +92,9 @@ class Instagram:
                 v = d["data"][0]
                 out[metric] = (v.get("values") or [{}])[0].get("value", v.get("total_value", {}).get("value", 0))
             except (IGError, KeyError, IndexError) as e:
-                print(f"[경고] 지표 '{metric}' 수집 실패 {media_id}: {str(e)[:260]}")
+                msg = f"지표 '{metric}' 수집 실패 {media_id}: {str(e)[:260]}"
+                print(f"[경고] {msg}")
+                METRIC_ERRORS.append(msg)
         return out
 
 
