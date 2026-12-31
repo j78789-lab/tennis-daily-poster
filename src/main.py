@@ -41,7 +41,7 @@ def _choose_source(cfg: dict, state: dict, order: list[str]):
         if not cands:
             print(f"[정보] '{cc['label']}' 후보 기사가 없어요. 다음 카테고리로 넘어가요.")
             continue
-        idx = llm.pick_article(cfg, cands, cat)
+        idx = llm.pick_article(cfg, cands, cat, recent=[p["title"] for p in state["posts"][-14:] if p.get("source_url")])
         if idx is None:
             continue
         return cat, cands[idx]

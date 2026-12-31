@@ -9,9 +9,9 @@ from collections import defaultdict
 
 
 def score(m: dict) -> float | None:
-    reach = m.get("reach")
-    if not reach:
+    if not m or "likes" not in m:
         return None
+    reach = m.get("reach") or 1000  # 도달 수를 못 가져오면 같은 기준(1000)으로 환산해 비교만 가능하게 한다
     eng = m.get("likes", 0) + 2 * m.get("comments", 0) + 3 * m.get("saved", 0) + 3 * m.get("shares", 0)
     return eng / reach
 

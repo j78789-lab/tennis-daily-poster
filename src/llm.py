@@ -114,7 +114,7 @@ def _json_call(cfg: dict, prompt: str) -> dict:
     return json.loads(text)
 
 
-def pick_article(cfg: dict, candidates: list[dict], category: str = "tour") -> int | None:
+def pick_article(cfg: dict, candidates: list[dict], category: str = "tour", recent: list[str] | None = None) -> int | None:
     """카테고리에 맞는 기사 번호. 적합한 기사가 없으면 None (allow_none 카테고리만)."""
     cat = cfg["categories"][category]
     if MOCK or (len(candidates) == 1 and not cat.get("allow_none")):
@@ -122,13 +122,15 @@ def pick_article(cfg: dict, candidates: list[dict], category: str = "tour") -> i
     listing = "\n".join(
         f"{i}. [{c['source']}] {c['title']} — {c['summary'][:160]}" for i, c in enumerate(candidates)
     )
+    recent_txt = "\n".join(f"- {t}" for t in (recent or [])[:12])
     none_rule = "적합한 기사가 하나도 없으면 index 를 -1 로 하세요." if cat.get("allow_none") else "반드시 1개를 고르세요."
     prompt = (
         f"다음은 테니스 기사 후보입니다(영어 또는 한국어). 인스타그램 계정 '{cfg['brand_name']}'의 "
         f"'{cat['label']}' 게시물로 쓸 기사 1개를 고르세요.\n\n"
         f"[타깃 독자]\n{cfg['audience']}\n\n[선택 기준]\n{cat['pick_guide']}\n"
-        "공통: 도박/배당, 단순 라이브블로그, 광고성 글은 피하세요.\n"
-        f"{none_rule}\n\n{listing}\n\n"
+        "공통: 도박/배당, 단순 라이브블로그, 광고성 글, 테니스와 무관한 글(다른 종목·일반 스포츠 회고)은 피하세요.\n"
+        + (f"[최근 올린 게시물(같은 소재 반복 금지)]\n{recent_txt}\n" if recent_txt else "")
+        + f"{none_rule}\n\n{listing}\n\n"
         'JSON 으로만 답하세요: {"index": 번호, "reason": "한 줄 이유"}'
     )
     res = _json_call(cfg, prompt)
@@ -155,7 +157,7 @@ def _output_spec(cfg: dict, category: str, fmt: str) -> str:
 {{
   "headline": "표지용 짧고 강한 제목 (22자 이내, 줄바꿈 없이)",
   {_shape(cfg, fmt)},
-  "caption": "게시물 본문. 첫 줄은 시선을 끄는 한 줄, 이어서 핵심 3~4줄 요약, 마지막에 댓글·저장·공유를 유도하는 질문이나 한마디 1개. (해시태그·출처는 쓰지 마세요)",
+  "caption": "게시물 본문. 첫 줄은 시선을 끄는 한 줄, 이어서 핵심 3~4줄 요약, 마지막에 저장·공유를 유도하는 한마디 1개(예: '코트 가기 전에 저장해 두세요', '같이 치는 친구에게 보내 보세요'). (해시태그·출처는 쓰지 마세요)",
   "hashtags": ["#태그", ...] (10개 이내, 한국어 위주+영어 소수, 예: {cat['hashtag_hint']}),
   "image_prompt": "영어로 쓴 배경 이미지 묘사 (주제 분위기에 맞는 장면, 실존 인물 얼굴 금지, 1~2문장)"
 }}"""

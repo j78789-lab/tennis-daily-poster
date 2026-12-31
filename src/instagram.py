@@ -83,13 +83,13 @@ class Instagram:
             out["comments"] = d.get("comments_count", 0)
         except IGError as e:
             print(f"[경고] 기본 지표 실패 {media_id}: {e}")
-        for metric in ("reach", "saved", "shares"):  # 하나가 지원되지 않아도 나머지는 가져온다
+        for metric in ("reach", "saved", "shares", "views"):  # 하나가 지원되지 않아도 나머지는 가져온다
             try:
                 d = self._call("GET", f"{media_id}/insights", metric=metric)
                 v = d["data"][0]
                 out[metric] = (v.get("values") or [{}])[0].get("value", v.get("total_value", {}).get("value", 0))
-            except (IGError, KeyError, IndexError):
-                pass
+            except (IGError, KeyError, IndexError) as e:
+                print(f"[경고] 지표 '{metric}' 수집 실패 {media_id}: {str(e)[:260]}")
         return out
 
 

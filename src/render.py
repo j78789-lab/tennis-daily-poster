@@ -333,6 +333,7 @@ def render_outro(cfg, bg, source: str, total: int, note: str | None = None) -> I
     d.text((MARGIN, 470), "도움이 됐다면", font=big, fill=(255, 255, 255))
     d.text((MARGIN, 570), "저장 & 팔로우", font=big, fill=_hex(accent))
     d.text((MARGIN, 700), f"{cfg['brand_name']}{_iga(cfg['brand_name'])} 매일 테니스 소식과 팁을 전해요", font=_font("regular", 38), fill=(220, 225, 230))
+    d.text((MARGIN, 770), "같이 치는 친구에게도 보내 주세요", font=_font("regular", 38), fill=_hex(accent))
     d.text((MARGIN, H - 120), note or f"출처 {source} 기사를 요약·재구성했어요", font=_font("regular", 30), fill=(190, 196, 202))
     d.text((MARGIN, H - 76), AI_NOTE_LONG, font=_font("regular", 30), fill=(190, 196, 202))
     return img
