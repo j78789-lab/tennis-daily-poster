@@ -11,7 +11,7 @@ on:
       category:
         description: "카테고리 (auto = 가중 무작위). 수동 실행은 계획과 별개로 1개를 바로 올려요"
         type: choice
-        options: [auto, tour, gear, tips, local]
+        options: [auto, tour, gear, tips, local, worry, look]
         default: auto
       dry_run:
         description: "만들기만 하고 인스타에는 올리지 않기"

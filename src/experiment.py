@@ -76,10 +76,11 @@ def category_order(cfg: dict, posts: list[dict], date: str, forced: str | None =
     return order
 
 
-def pick_topic(cfg: dict, posts: list[dict]) -> str:
-    """팁·룰 카테고리의 주제: 아직 안 쓴 것 중 무작위(다 쓰면 처음부터)."""
-    used = {p.get("title") for p in posts if p.get("category") == "tips"}
-    left = [t for t in cfg["tips_topics"] if t not in used] or list(cfg["tips_topics"])
+def pick_topic(cfg: dict, posts: list[dict], category: str = "tips") -> str:
+    """기사가 필요 없는 카테고리(팁·고민 해결·테니스룩)의 주제: 아직 안 쓴 것 중 무작위(다 쓰면 처음부터)."""
+    topics = cfg["categories"][category].get("topics") or cfg["tips_topics"]
+    used = {p.get("title") for p in posts if p.get("category") == category}
+    left = [t for t in topics if t not in used] or list(topics)
     return random.choice(left)
 
 

@@ -1,5 +1,5 @@
 """사용법:  python -m src.main <명령>
-  generate [--category auto|tour|gear|tips|local] [--slot N]   카테고리 선택 → 기사 수집·요약(또는 팁 작성) → 이미지 생성 → posts/ 에 저장
+  generate [--category auto|tour|gear|tips|local|worry|look] [--slot N]   카테고리 선택 → 기사 수집·요약(또는 팁 작성) → 이미지 생성 → posts/ 에 저장
   publish                                          대기 중인 게시물을 인스타그램에 업로드
   insights                                         최근 게시물 성과 수집 + 리포트 출력
   check                                            인스타 토큰·계정 연결 확인 (게시 안 함)
@@ -70,7 +70,7 @@ def cmd_generate(cfg: dict, args) -> None:
         outro_note = None
         title, link = article["title"], article["link"]
     else:
-        topic = experiment.pick_topic(cfg, state["posts"])
+        topic = experiment.pick_topic(cfg, state["posts"], category)
         print(f"선택한 주제: {topic}")
         content = llm.compose_evergreen(cfg, topic, fmt, hook, category)
         src = "테니스 일반 상식"
@@ -213,7 +213,7 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("generate")
     g.add_argument("--format", choices=["single", "carousel"])
-    g.add_argument("--category", choices=["auto", "tour", "gear", "tips", "local"], default="auto")
+    g.add_argument("--category", choices=["auto", "tour", "gear", "tips", "local", "worry", "look"], default="auto")
     g.add_argument("--slot", help="계획된 슬롯 번호(0=아침). 비우면 수동 게시")
     g.add_argument("--force", action="store_true", help="(예전 옵션, 이제 무시돼요)")
     sub.add_parser("publish")
