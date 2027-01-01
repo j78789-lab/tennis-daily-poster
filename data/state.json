@@ -756,25 +756,21 @@
       "media_id": "18143969746727441",
       "permalink": "https://www.instagram.com/p/Dho40kWjXiR/",
       "metrics": {}
+    },
+    {
+      "date": "2027-01-01",
+      "slot": 2,
+      "category": "tips",
+      "posted_at": "2027-01-01T22:37:46+09:00",
+      "format": "carousel",
+      "hook": "반전·놀람형",
+      "title": "자기 코트 라인콜은 누가 하나: 인·아웃 판정 기본",
+      "source": "테니스 일반 상식",
+      "source_url": "",
+      "media_id": "18020216426995479",
+      "permalink": "https://www.instagram.com/p/Dhp7Soam3Y8/",
+      "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2027-01-01",
-    "slot": 2,
-    "category": "tips",
-    "format": "carousel",
-    "hook": "반전·놀람형",
-    "title": "자기 코트 라인콜은 누가 하나: 인·아웃 판정 기본",
-    "source": "테니스 일반 상식",
-    "source_url": "",
-    "headline": "내 코트 라인콜은 내가 한다고?",
-    "caption": "테니스 경기 중 가장 난감한 순간인 라인콜 판정 기준을 정리했어요. 내 코트로 온 공은 내가 책임지고 공정하게 판정하는 것이 기본 원칙입니다. 상대방과 찡그릴 일 없이 즐겁게 테니스를 치기 위해 꼭 기억해 두세요. 코트 가기 전에 저장해 두세요.\n\n일반적인 테니스 상식을 AI가 정리했어요. 규정은 대회·단체마다 다를 수 있어요 · 이미지는 AI로 생성되었습니다.\n\n#테린이 #테니스룰 #테니스에티켓 #테니스팁 #테니스초보 #테니스동호인 #테니스 #tennis",
-    "files": [
-      "posts/2027-01-01/s2/1.jpg",
-      "posts/2027-01-01/s2/2.jpg",
-      "posts/2027-01-01/s2/3.jpg",
-      "posts/2027-01-01/s2/4.jpg",
-      "posts/2027-01-01/s2/5.jpg"
-    ]
-  }
+  "pending": null
 }
