@@ -772,5 +772,24 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2027-01-02",
+    "slot": 0,
+    "category": "tour",
+    "format": "carousel",
+    "hook": "질문형",
+    "title": "Is this really a 'weak ATP era'?",
+    "source": "BBC Sport",
+    "source_url": "https://www.bbc.co.uk/sport/tennis/articles/c6rmym3djmvpo",
+    "headline": "지금 남자 테니스는 '약체 시대'일까?",
+    "caption": "요즘 남자 테니스 투어가 역대급 약체 시대라는 평가를 받고 있어요. 세계 1위에 오른 즈베레프와 압도적인 기량을 뽐내는 알카라스, 신네르의 이야기입니다. 테니스 팬이라면 놓칠 수 없는 투어의 흥미로운 뒷이야기를 확인해 보세요. 테니스 치는 친구에게 공유해 보세요.\n\n출처: BBC Sport 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#테니스 #ATP투어 #테니스뉴스 #테니스이야기 #즈베레프 #알카라스 #신네르 #테니스스타그램 #테린이",
+    "files": [
+      "posts/2027-01-02/s0/1.jpg",
+      "posts/2027-01-02/s0/2.jpg",
+      "posts/2027-01-02/s0/3.jpg",
+      "posts/2027-01-02/s0/4.jpg",
+      "posts/2027-01-02/s0/5.jpg",
+      "posts/2027-01-02/s0/6.jpg"
+    ]
+  }
 }
