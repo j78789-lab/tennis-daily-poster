@@ -743,5 +743,24 @@
       "metrics": {}
     }
   ],
-  "pending": null
+  "pending": {
+    "date": "2027-01-01",
+    "slot": 1,
+    "category": "gear",
+    "format": "carousel",
+    "hook": "반전·놀람형",
+    "title": "Asics Solution Speed vs Court FF, which one to choose?",
+    "source": "Tennis Nerd",
+    "source_url": "https://www.tennisnerd.net/gear/shoes/asics-solution-speed-vs-court-ff-which-one-to-choose/71481",
+    "headline": "아식스 인기 테니스화, 나에게 맞는 것은?",
+    "caption": "아식스의 대표 프리미엄 테니스화 두 모델, 코트 FF 3와 솔루션 스피드 FF 4의 특징을 비교해 드려요. 묵직한 안정감과 지지력을 원한다면 코트 FF 3가, 가벼운 무게와 빠른 기동성을 중시한다면 솔루션 스피드가 더 잘 맞을 수 있어요. 나의 플레이 스타일에 맞는 테니스화를 골라보세요. 구매 전 발 모양에 맞춰 직접 신어보는 것을 추천합니다. 코트 가기 전에 친구에게 공유해 보세요.\n\n출처: Tennis Nerd 기사를 요약·재구성했어요 · 이미지는 AI로 생성되었습니다.\n\n#테니스화 #아식스테니스화 #코트FF3 #솔루션스피드 #테니스장비 #테니스룩 #테린이 #테니스동호인 #tennis #asics",
+    "files": [
+      "posts/2027-01-01/s1/1.jpg",
+      "posts/2027-01-01/s1/2.jpg",
+      "posts/2027-01-01/s1/3.jpg",
+      "posts/2027-01-01/s1/4.jpg",
+      "posts/2027-01-01/s1/5.jpg",
+      "posts/2027-01-01/s1/6.jpg"
+    ]
+  }
 }
