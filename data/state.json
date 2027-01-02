@@ -808,26 +808,21 @@
       "media_id": "17874580659659176",
       "permalink": "https://www.instagram.com/p/Dhr47TUj4AZ/",
       "metrics": {}
+    },
+    {
+      "date": "2027-01-02",
+      "slot": 2,
+      "category": "tips",
+      "posted_at": "2027-01-02T19:38:16+09:00",
+      "format": "carousel",
+      "hook": "담백한 뉴스형",
+      "title": "백핸드 원핸드 vs 투핸드 고르는 기준",
+      "source": "테니스 일반 상식",
+      "source_url": "",
+      "media_id": "18138756943789372",
+      "permalink": "https://www.instagram.com/p/DhsLiQJF1zh/",
+      "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2027-01-02",
-    "slot": 2,
-    "category": "tips",
-    "format": "carousel",
-    "hook": "담백한 뉴스형",
-    "title": "백핸드 원핸드 vs 투핸드 고르는 기준",
-    "source": "테니스 일반 상식",
-    "source_url": "",
-    "headline": "원핸드 vs 투핸드 백핸드, 나에게 맞는 선택은?",
-    "caption": "백핸드를 시작할 때 원핸드와 투핸드 중 어떤 것을 골라야 할지 고민되시죠? 내 체력과 스타일에 맞는 방식을 찾으면 실력 향상이 훨씬 빨라집니다. 무리한 동작은 부상을 부를 수 있으니 코치와 상담해 보세요. 코트 가기 전에 저장해 두세요.\n\n일반적인 테니스 상식을 AI가 정리했어요. 규정은 대회·단체마다 다를 수 있어요 · 이미지는 AI로 생성되었습니다.\n\n#테린이 #테니스레슨 #테니스팁 #백핸드 #테니스자세 #테니스초보 #테니스동호인 #tennis #backhand",
-    "files": [
-      "posts/2027-01-02/s2/1.jpg",
-      "posts/2027-01-02/s2/2.jpg",
-      "posts/2027-01-02/s2/3.jpg",
-      "posts/2027-01-02/s2/4.jpg",
-      "posts/2027-01-02/s2/5.jpg",
-      "posts/2027-01-02/s2/6.jpg"
-    ]
-  }
+  "pending": null
 }
