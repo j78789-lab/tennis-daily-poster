@@ -420,7 +420,7 @@
       "media_id": "18141505198647594",
       "permalink": "https://www.instagram.com/p/DhXVAM3jTk1/",
       "metrics": {
-        "likes": 2,
+        "likes": 3,
         "comments": 0
       }
     },
@@ -454,7 +454,7 @@
       "media_id": "17901025905616532",
       "permalink": "https://www.instagram.com/p/DhZbRSrGjdr/",
       "metrics": {
-        "likes": 3,
+        "likes": 4,
         "comments": 0
       }
     },
@@ -590,7 +590,7 @@
       "media_id": "18122633000038010",
       "permalink": "https://www.instagram.com/p/DhgmgMBJdmN/",
       "metrics": {
-        "likes": 2,
+        "likes": 3,
         "comments": 0
       }
     },
@@ -709,7 +709,7 @@
       "media_id": "18407850448203674",
       "permalink": "https://www.instagram.com/p/DhmTykmD1AY/",
       "metrics": {
-        "likes": 3,
+        "likes": 4,
         "comments": 0
       }
     },
@@ -726,7 +726,7 @@
       "media_id": "18097217228215365",
       "permalink": "https://www.instagram.com/p/DhnAbIQDYEn/",
       "metrics": {
-        "likes": 2,
+        "likes": 3,
         "comments": 0
       }
     },
@@ -760,7 +760,7 @@
       "media_id": "18143969746727441",
       "permalink": "https://www.instagram.com/p/Dho40kWjXiR/",
       "metrics": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0
       }
     },
@@ -777,7 +777,7 @@
       "media_id": "18020216426995479",
       "permalink": "https://www.instagram.com/p/Dhp7Soam3Y8/",
       "metrics": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0
       }
     },
@@ -794,26 +794,21 @@
       "media_id": "18045898259896259",
       "permalink": "https://www.instagram.com/p/Dhq116CD_Dg/",
       "metrics": {}
+    },
+    {
+      "date": "2027-01-02",
+      "slot": 1,
+      "category": "worry",
+      "posted_at": "2027-01-02T16:55:41+09:00",
+      "format": "carousel",
+      "hook": "숫자·기록 강조형",
+      "title": "입문 후 한 달, 연습 우선순위 정하는 법",
+      "source": "테니스 일반 상식",
+      "source_url": "",
+      "media_id": "17874580659659176",
+      "permalink": "https://www.instagram.com/p/Dhr47TUj4AZ/",
+      "metrics": {}
     }
   ],
-  "pending": {
-    "date": "2027-01-02",
-    "slot": 1,
-    "category": "worry",
-    "format": "carousel",
-    "hook": "숫자·기록 강조형",
-    "title": "입문 후 한 달, 연습 우선순위 정하는 법",
-    "source": "테니스 일반 상식",
-    "source_url": "",
-    "headline": "테니스 입문 한 달, 뭐부터 연습해야 할까요?",
-    "caption": "테니스 입문 한 달, 무엇부터 연습해야 할지 막막한 테린이분들을 위한 가이드입니다. 레슨비와 코트 예약 부담을 줄이고 혼자서도 기본기를 다지는 3가지 방법을 정리했어요. 코트 가기 전에 저장해 두세요.\n\n일반적인 테니스 상식을 AI가 정리했어요. 규정은 대회·단체마다 다를 수 있어요 · 이미지는 AI로 생성되었습니다.\n\n#테린이 #테니스입문 #테니스초보 #테니스고민 #테니스시작 #테니스기본기 #테니스연습 #tennis #테니스라이프",
-    "files": [
-      "posts/2027-01-02/s1/1.jpg",
-      "posts/2027-01-02/s1/2.jpg",
-      "posts/2027-01-02/s1/3.jpg",
-      "posts/2027-01-02/s1/4.jpg",
-      "posts/2027-01-02/s1/5.jpg",
-      "posts/2027-01-02/s1/6.jpg"
-    ]
-  }
+  "pending": null
 }
